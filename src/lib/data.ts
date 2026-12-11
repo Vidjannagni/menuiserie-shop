@@ -1,7 +1,8 @@
 import { Product } from './types'
 
-// Données mock — remplacer les images par de vraies photos dans /public/images/
-export const products: Product[] = [
+// Meubles de démonstration, utilisés une seule fois pour initialiser le catalogue.
+// Ensuite, les meubles se gèrent depuis /admin (photos, prix, suppression).
+export const seedProducts: Product[] = [
   {
     id: 'table-basse-teck-001',
     name: 'Table basse Sahel',
@@ -115,20 +116,3 @@ export const products: Product[] = [
     craftTime: '5-6 semaines',
   },
 ]
-
-// Renvoie un produit par son id
-export function getProductById(id: string): Product | undefined {
-  return products.find((p) => p.id === id)
-}
-
-// Renvoie les produits similaires (même catégorie, différent id)
-export function getSimilarProducts(product: Product, count = 3): Product[] {
-  return products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, count)
-}
-
-// Produits mis en avant sur la page d'accueil
-export function getFeaturedProducts(): Product[] {
-  return products.filter((p) => p.featured)
-}

@@ -40,17 +40,17 @@ model User {
 model Product {
   id          String      @id @default(cuid())
   name        String
-  category    Category
+  category    Category?
   price       Int // en MAD
   description String
-  material    String
-  width       Int // cm
-  height      Int // cm
-  depth       Int // cm
+  material    String?
+  width       Int? // cm
+  height      Int? // cm
+  depth       Int? // cm
   images      String[]
   featured    Boolean     @default(false)
   inStock     Boolean     @default(true)
-  craftTime   String
+  craftTime   String?
   items       OrderItem[]
   createdAt   DateTime    @default(now())
 }

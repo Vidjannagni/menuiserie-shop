@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { getFeaturedProducts } from '@/lib/data'
+import { getFeaturedProducts } from '@/lib/catalog'
 import ProductGrid from '@/components/products/ProductGrid'
 
-export default function FeaturedProducts() {
-  const featured = getFeaturedProducts()
+export default async function FeaturedProducts() {
+  const featured = await getFeaturedProducts()
 
   return (
     <section className="max-w-content mx-auto px-gutter py-20" aria-labelledby="featured-title">

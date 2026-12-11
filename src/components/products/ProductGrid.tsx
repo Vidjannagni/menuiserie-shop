@@ -9,8 +9,8 @@ export default function ProductGrid({ products }: ProductGridProps) {
   if (products.length === 0) {
     return (
       <div className="py-24 text-center font-sans text-iron">
-        <p className="text-lg">Aucun produit dans cette catégorie pour l&apos;instant.</p>
-        <p className="text-sm mt-2 text-iron/60">Essayez un autre filtre.</p>
+        <p className="text-lg">Aucun meuble à afficher pour l&apos;instant.</p>
+        <p className="text-sm mt-2 text-iron/60">Revenez bientôt, ou essayez un autre filtre.</p>
       </div>
     )
   }

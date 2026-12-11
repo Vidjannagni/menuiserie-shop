@@ -63,9 +63,11 @@ export default function CartPage() {
                     >
                       {product.name}
                     </Link>
-                    <p className="font-sans text-xs text-iron/70 mt-1">
-                      Fabrication : {product.craftTime}
-                    </p>
+                    {product.craftTime && (
+                      <p className="font-sans text-xs text-iron/70 mt-1">
+                        Fabrication : {product.craftTime}
+                      </p>
+                    )}
                   </div>
                   <p className="font-sans text-sm text-walnut whitespace-nowrap">
                     {(product.price * quantity).toLocaleString('fr-MA')} MAD

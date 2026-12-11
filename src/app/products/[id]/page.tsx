@@ -1,33 +1,47 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getProductById, getSimilarProducts, products } from '@/lib/data'
+import { getProduct, getSimilarProducts } from '@/lib/catalog'
 import AddToCartButton from '@/components/products/AddToCartButton'
+import ProductGallery from '@/components/products/ProductGallery'
 import ProductGrid from '@/components/products/ProductGrid'
-import Badge from '@/components/ui/Badge'
+
+// Le catalogue change depuis /admin : la page est générée à chaque visite
+export const dynamic = 'force-dynamic'
 
 interface PageProps {
   params: { id: string }
 }
 
-export function generateStaticParams() {
-  return products.map((p) => ({ id: p.id }))
-}
-
-export function generateMetadata({ params }: PageProps): Metadata {
-  const product = getProductById(params.id)
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const product = await getProduct(params.id)
   return product
-    ? { title: product.name, description: product.description }
+    ? { title: product.name, description: product.description || undefined }
     : { title: 'Meuble introuvable' }
 }
 
-export default function ProductPage({ params }: PageProps) {
-  const product = getProductById(params.id)
+export default async function ProductPage({ params }: PageProps) {
+  const product = await getProduct(params.id)
   if (!product) notFound()
 
-  const similar = getSimilarProducts(product)
-  const { width, height, depth } = product.dimensions
+  const similar = await getSimilarProducts(product)
+  const { dimensions } = product
+
+  // Seules les informations renseignées sont affichées
+  const details: { label: string; value: React.ReactNode }[] = []
+  if (product.material) details.push({ label: 'Matériau', value: product.material })
+  if (dimensions) {
+    details.push({
+      label: 'Dimensions',
+      value: (
+        <>
+          {dimensions.width} × {dimensions.depth} × {dimensions.height} cm
+          <span className="block text-xs text-iron/60">largeur × profondeur × hauteur</span>
+        </>
+      ),
+    })
+  }
+  if (product.craftTime) details.push({ label: 'Fabrication', value: product.craftTime })
 
   return (
     <div className="max-w-content mx-auto px-gutter py-12">
@@ -40,39 +54,28 @@ export default function ProductPage({ params }: PageProps) {
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <div className="relative aspect-[4/5] bg-ash rounded overflow-hidden">
-          <Image
-            src={product.images[0]}
-            alt={product.name}
-            fill
-            priority
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
+        <ProductGallery images={product.images} name={product.name} />
 
         <div className="max-w-xl">
-          <Badge>{product.category}</Badge>
-          <h1 className="mt-3 text-2xl sm:text-3xl font-bold">{product.name}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">{product.name}</h1>
           <p className="mt-4 font-sans text-xl text-walnut">
             {product.price.toLocaleString('fr-MA')} MAD
           </p>
 
-          <p className="mt-6 text-iron leading-body">{product.description}</p>
+          {product.description && (
+            <p className="mt-6 text-iron leading-body whitespace-pre-line">{product.description}</p>
+          )}
 
-          <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 font-sans text-sm border-t border-grain pt-6">
-            <dt className="text-iron/70">Matériau</dt>
-            <dd>{product.material}</dd>
-            <dt className="text-iron/70">Dimensions</dt>
-            <dd>
-              {width} × {depth} × {height} cm
-              <span className="block text-xs text-iron/60">largeur × profondeur × hauteur</span>
-            </dd>
-            <dt className="text-iron/70">Fabrication</dt>
-            <dd>{product.craftTime}</dd>
-            <dt className="text-iron/70">Disponibilité</dt>
-            <dd>{product.inStock ? 'Fabriqué à la commande' : 'Sur commande uniquement'}</dd>
-          </dl>
+          {details.length > 0 && (
+            <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 font-sans text-sm border-t border-grain pt-6">
+              {details.map(({ label, value }) => (
+                <div key={label} className="contents">
+                  <dt className="text-iron/70">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <div className="mt-8">
             <AddToCartButton product={product} />

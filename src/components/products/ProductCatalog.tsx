@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Product } from '@/lib/types'
+import { Product, ProductCategory } from '@/lib/types'
 import ProductFilter, { Category, SortOrder } from './ProductFilter'
 import ProductGrid from './ProductGrid'
 
@@ -14,6 +14,12 @@ export default function ProductCatalog({ products }: ProductCatalogProps) {
   const [category, setCategory] = useState<Category>('all')
   const [sort, setSort] = useState<SortOrder>('default')
 
+  const availableCategories = useMemo(() => {
+    const found = new Set<ProductCategory>()
+    products.forEach((p) => p.category && found.add(p.category))
+    return Array.from(found)
+  }, [products])
+
   const visible = useMemo(() => {
     const filtered =
       category === 'all' ? products : products.filter((p) => p.category === category)
@@ -25,6 +31,7 @@ export default function ProductCatalog({ products }: ProductCatalogProps) {
   return (
     <>
       <ProductFilter
+        availableCategories={availableCategories}
         activeCategory={category}
         activeSortOrder={sort}
         onCategoryChange={setCategory}
