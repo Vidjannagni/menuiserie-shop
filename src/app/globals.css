@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sand: #e8dfd0;
+    --walnut: #2c1f14;
+    --teak: #8b6343;
+    --ash: #f5f0e8;
+    --iron: #4a4035;
+    --grain: #d4c4a8;
+    --font-playfair: 'Playfair Display';
+    --font-inter: 'Inter Variable';
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-sand text-walnut font-sans;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-walnut;
+    line-height: 1.15;
+  }
+
+  /* Focus clavier visible partout */
+  :focus-visible {
+    outline: 2px solid var(--teak);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--grain);
+    color: var(--walnut);
+  }
+}
+
+/* Un seul moment orchestré : l'entrée de page */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: fadeIn 500ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

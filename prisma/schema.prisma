@@ -1,0 +1,77 @@
+// Schéma de base de données — préparé pour la suite (non utilisé par le MVP)
+// Pour l'activer : npm i prisma @prisma/client && npx prisma migrate dev
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Category {
+  TABLE
+  CHAISE
+  ARMOIRE
+  BUFFET
+  LIT
+  BUREAU
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  IN_PRODUCTION
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  phone     String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  category    Category
+  price       Int // en MAD
+  description String
+  material    String
+  width       Int // cm
+  height      Int // cm
+  depth       Int // cm
+  images      String[]
+  featured    Boolean     @default(false)
+  inStock     Boolean     @default(true)
+  craftTime   String
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+}
+
+model Order {
+  id        String      @id @default(cuid())
+  user      User        @relation(fields: [userId], references: [id])
+  userId    String
+  status    OrderStatus @default(PENDING)
+  total     Int // en MAD
+  address   String
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+  unitPrice Int // prix au moment de la commande
+}
