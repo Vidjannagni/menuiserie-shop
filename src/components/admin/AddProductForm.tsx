@@ -5,11 +5,13 @@ import { useRouter } from 'next/navigation'
 import { ImagePlus, X } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { MAX_IMAGES, MAX_IMAGE_MB } from '@/lib/limits'
+import { Category } from '@/lib/types'
+import ProductDetailsFields, { DetailsState, detailsToPayload, emptyDetails } from './ProductDetailsFields'
 
 const field =
   'mt-1 w-full bg-ash border border-grain rounded px-3 py-2 font-sans text-sm text-walnut'
 
-export default function AddProductForm() {
+export default function AddProductForm({ categories }: { categories: Category[] }) {
   const router = useRouter()
   const fileInput = useRef<HTMLInputElement>(null)
   const [files, setFiles] = useState<File[]>([])
@@ -17,6 +19,7 @@ export default function AddProductForm() {
   const [price, setPrice] = useState('')
   const [description, setDescription] = useState('')
   const [featured, setFeatured] = useState(false)
+  const [details, setDetails] = useState<DetailsState>(emptyDetails())
   const [error, setError] = useState('')
   const [done, setDone] = useState('')
   const [busy, setBusy] = useState(false)
@@ -47,6 +50,7 @@ export default function AddProductForm() {
       fd.append('price', price)
       fd.append('description', description)
       fd.append('featured', String(featured))
+      fd.append('details', JSON.stringify(detailsToPayload(details)))
       files.forEach((f) => fd.append('images', f))
       const res = await fetch('/api/admin/products', { method: 'POST', body: fd })
       const data = (await res.json()) as { error?: string }
@@ -59,6 +63,8 @@ export default function AddProductForm() {
       setPrice('')
       setDescription('')
       setFeatured(false)
+      // On garde la catégorie choisie pour enchaîner plusieurs meubles de la même catégorie
+      setDetails({ ...emptyDetails(), category: details.category })
       setFiles([])
       router.refresh()
     } catch {
@@ -167,7 +173,16 @@ export default function AddProductForm() {
         />
       </div>
 
-      <label className="mt-4 flex items-center gap-2 font-sans text-sm text-iron">
+      <div className="mt-6 border-t border-grain pt-5">
+        <ProductDetailsFields
+          value={details}
+          onChange={setDetails}
+          categories={categories}
+          idPrefix="new"
+        />
+      </div>
+
+      <label className="mt-6 flex items-center gap-2 font-sans text-sm text-iron">
         <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
         Mettre en avant sur la page d&apos;accueil
       </label>

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { isAdmin } from '@/lib/auth'
-import { ProductPatch, deleteProduct, updateProduct } from '@/lib/catalog'
+import { ProductPatch, deleteProduct, listCategories, updateProduct } from '@/lib/catalog'
 import { MAX_DESCRIPTION_LENGTH, MAX_NAME_LENGTH, MAX_PRICE } from '@/lib/limits'
+import { parseDetailFields } from '@/lib/validation'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -14,13 +15,15 @@ function fail(error: string, status = 400) {
   return NextResponse.json({ error }, { status })
 }
 
-// Modifie le nom, le prix, la description ou la mise en avant d'un meuble
+// Modifie un meuble : seuls les champs envoyés changent ; un champ vide efface la valeur
 export async function PATCH(req: Request, { params }: Ctx) {
   if (!isAdmin()) return fail('Session expirée. Reconnectez-vous.', 401)
 
   let body: Record<string, unknown>
   try {
-    body = (await req.json()) as Record<string, unknown>
+    const parsed: unknown = await req.json()
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return fail('Requête invalide.')
+    body = parsed as Record<string, unknown>
   } catch {
     return fail('Requête invalide.')
   }
@@ -44,6 +47,11 @@ export async function PATCH(req: Request, { params }: Ctx) {
     patch.description = description
   }
   if ('featured' in body) patch.featured = body.featured === true
+
+  const categoryIds = new Set((await listCategories()).map((c) => c.id))
+  const details = parseDetailFields(body, categoryIds)
+  if (!details.ok) return fail(details.error)
+  Object.assign(patch, details.value)
 
   const product = await updateProduct(params.id, patch)
   if (!product) return fail('Meuble introuvable.', 404)

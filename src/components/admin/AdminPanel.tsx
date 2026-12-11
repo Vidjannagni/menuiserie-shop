@@ -1,11 +1,17 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { Product } from '@/lib/types'
+import { Category, Product } from '@/lib/types'
 import AddProductForm from './AddProductForm'
+import CategoryManager from './CategoryManager'
 import ProductRow from './ProductRow'
 
-export default function AdminPanel({ products }: { products: Product[] }) {
+interface Props {
+  products: Product[]
+  categories: Category[]
+}
+
+export default function AdminPanel({ products, categories }: Props) {
   const router = useRouter()
 
   async function logout() {
@@ -13,14 +19,20 @@ export default function AdminPanel({ products }: { products: Product[] }) {
     router.refresh()
   }
 
+  // Nombre de meubles par catégorie
+  const counts: Record<string, number> = {}
+  products.forEach((p) => {
+    if (p.category) counts[p.category] = (counts[p.category] ?? 0) + 1
+  })
+
   return (
     <div className="max-w-content mx-auto px-gutter py-14">
       <div className="flex items-start justify-between gap-4 mb-10">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold">Administration</h1>
           <p className="mt-2 text-iron">
-            Ajoutez vos meubles avec leurs photos et leur prix. Ils apparaissent tout de suite sur
-            le site.
+            Organisez vos catégories, puis ajoutez vos meubles avec leurs photos, leur prix et leurs
+            caractéristiques. Ils apparaissent tout de suite sur le site.
           </p>
         </div>
         <button
@@ -32,7 +44,11 @@ export default function AdminPanel({ products }: { products: Product[] }) {
         </button>
       </div>
 
-      <AddProductForm />
+      <CategoryManager categories={categories} counts={counts} />
+
+      <div className="mt-16">
+        <AddProductForm categories={categories} />
+      </div>
 
       <section className="mt-16" aria-labelledby="catalog-title">
         <h2 id="catalog-title" className="text-xl font-bold">
@@ -43,7 +59,7 @@ export default function AdminPanel({ products }: { products: Product[] }) {
         ) : (
           <ul className="mt-4 divide-y divide-grain max-w-3xl">
             {products.map((p) => (
-              <ProductRow key={p.id} product={p} />
+              <ProductRow key={p.id} product={p} categories={categories} />
             ))}
           </ul>
         )}

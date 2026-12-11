@@ -10,7 +10,11 @@ export const metadata: Metadata = {
   description: 'Tous nos meubles en bois massif, fabriqués à la main dans notre atelier.',
 }
 
-export default async function ProductsPage() {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: { categorie?: string }
+}) {
   const products = await listProducts()
 
   return (
@@ -22,7 +26,7 @@ export default async function ProductsPage() {
           délai de fabrication et les possibilités sur mesure.
         </p>
       </header>
-      <ProductCatalog products={products} />
+      <ProductCatalog products={products} initialCategory={searchParams.categorie} />
     </div>
   )
 }

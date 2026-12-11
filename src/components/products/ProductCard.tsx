@@ -1,17 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Product, ProductCategory } from '@/lib/types'
+import { Product } from '@/lib/types'
 import Badge from '@/components/ui/Badge'
-
-// Noms lisibles pour les catégories
-const categoryLabel: Record<ProductCategory, string> = {
-  table:   'Table',
-  chaise:  'Chaise',
-  armoire: 'Armoire',
-  buffet:  'Buffet / Bibliothèque',
-  lit:     'Lit',
-  bureau:  'Bureau',
-}
 
 interface ProductCardProps {
   product: Product
@@ -46,7 +36,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Infos produit — 30% restant */}
       <div className="flex flex-col gap-2 p-4 flex-1 justify-between">
         <div>
-          {product.category && <Badge>{categoryLabel[product.category]}</Badge>}
+          {product.categoryName && <Badge>{product.categoryName}</Badge>}
           <h3 className="font-display text-base font-bold text-walnut mt-2 leading-snug">
             {product.name}
           </h3>

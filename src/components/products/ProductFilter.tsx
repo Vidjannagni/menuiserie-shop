@@ -1,19 +1,11 @@
 'use client'
 
-import { ProductCategory } from '@/lib/types'
+import { Category } from '@/lib/types'
 import clsx from 'clsx'
 
-export type Category = ProductCategory | 'all'
+// null = toutes les catégories
+export type CategoryFilter = string | null
 export type SortOrder = 'default' | 'price-asc' | 'price-desc'
-
-const categoryLabels: Record<ProductCategory, string> = {
-  table: 'Tables',
-  chaise: 'Chaises',
-  armoire: 'Armoires',
-  buffet: 'Buffets & bibliothèques',
-  lit: 'Lits',
-  bureau: 'Bureaux',
-}
 
 const sortOptions: { value: SortOrder; label: string }[] = [
   { value: 'default', label: 'Nouveautés' },
@@ -22,34 +14,34 @@ const sortOptions: { value: SortOrder; label: string }[] = [
 ]
 
 interface ProductFilterProps {
-  // Catégories réellement utilisées par au moins un meuble
-  availableCategories: ProductCategory[]
-  activeCategory: Category
+  // Catégories qui contiennent au moins un meuble
+  categories: Category[]
+  activeCategory: CategoryFilter
   activeSortOrder: SortOrder
-  onCategoryChange: (c: Category) => void
+  onCategoryChange: (c: CategoryFilter) => void
   onSortChange: (s: SortOrder) => void
 }
 
 export default function ProductFilter({
-  availableCategories,
+  categories,
   activeCategory,
   activeSortOrder,
   onCategoryChange,
   onSortChange,
 }: ProductFilterProps) {
-  const categories: { value: Category; label: string }[] = [
-    { value: 'all', label: 'Tout' },
-    ...availableCategories.map((value) => ({ value, label: categoryLabels[value] })),
+  const options: { value: CategoryFilter; label: string }[] = [
+    { value: null, label: 'Tout' },
+    ...categories.map((c) => ({ value: c.id, label: c.name })),
   ]
 
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
       {/* Filtres catégorie : masqués tant qu'aucun meuble n'a de catégorie */}
-      {availableCategories.length > 0 ? (
+      {categories.length > 0 ? (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
-          {categories.map(({ value, label }) => (
+          {options.map(({ value, label }) => (
             <button
-              key={value}
+              key={value ?? 'all'}
               onClick={() => onCategoryChange(value)}
               className={clsx(
                 'px-4 py-1.5 rounded font-sans text-xs transition-colors duration-150',

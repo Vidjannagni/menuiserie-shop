@@ -15,14 +15,17 @@ Puis ouvrir http://localhost:3000.
 
 1. Copiez `.env.example` en `.env.local` et choisissez un mot de passe : `ADMIN_PASSWORD=...`
 2. Lancez `npm run dev` et ouvrez http://localhost:3000/admin.
-3. Connectez-vous, puis remplissez « Ajouter un meuble » : photos (JPG, PNG ou WebP, 8 Mo max, 8 photos max), nom, prix en MAD, description facultative.
-4. Le meuble apparaît tout de suite sur le site. Vous pouvez ensuite modifier son nom, son prix ou sa description, le mettre en avant sur l'accueil, ou le supprimer.
+3. Dans la section **Catégories**, créez les catégories de votre catalogue (Tables basses, Consoles, Lits...). Vous pouvez les renommer ou les supprimer : un meuble dont la catégorie est supprimée reste en ligne, sans catégorie.
+4. Remplissez « Ajouter un meuble » :
+   - obligatoires : 1 à 8 photos (JPG, PNG ou WebP, 8 Mo max), nom, prix en MAD ;
+   - facultatifs : description, catégorie, matériau, délai de fabrication, dimensions (largeur, profondeur, hauteur en cm, les trois ou aucune) et autres caractéristiques libres (par exemple « Finition : huile naturelle »).
+5. Le meuble apparaît tout de suite sur le site. Chaque champ se modifie ensuite depuis la liste « Meubles en ligne » (bouton « Catégorie et caractéristiques »), et le meuble peut être mis en avant sur l'accueil ou supprimé.
 
-Au premier lancement, le catalogue contient 8 meubles de démonstration : supprimez-les depuis /admin quand vos vrais meubles sont en ligne.
+Sur le site, les boutons de filtre du catalogue n'existent que pour les catégories qui contiennent au moins un meuble, et la fiche d'un meuble n'affiche que les informations renseignées.
 
-Les meubles sont enregistrés dans `data/products.json` et les photos dans `data/uploads/` (dossier ignoré par git : sauvegardez-le). Ce stockage sur disque fonctionne sur votre ordinateur ou sur un serveur classique ; il ne convient pas à un hébergement sans disque persistant comme Vercel. Pour cela, remplacez `src/lib/catalog.ts` par une base de données (le schéma Prisma est prêt).
+Au premier lancement, le catalogue contient 6 catégories et 8 meubles de démonstration : supprimez-les depuis /admin quand vos vrais meubles sont en ligne.
 
-La catégorie des meubles est facultative pour l'instant : les filtres par catégorie n'apparaissent que lorsqu'un meuble en a une.
+Les meubles sont enregistrés dans `data/products.json`, les catégories dans `data/categories.json` et les photos dans `data/uploads/` (dossier ignoré par git : sauvegardez-le). Ce stockage sur disque fonctionne sur votre ordinateur ou sur un serveur classique ; il ne convient pas à un hébergement sans disque persistant comme Vercel. Pour cela, remplacez `src/lib/catalog.ts` par une base de données (le schéma Prisma est prêt).
 
 ## Structure
 
@@ -48,6 +51,6 @@ prisma/schema.prisma   Schéma de base de données pour la suite
 
 ## Prochaines étapes
 
-- Définir les catégories, puis la base de données (Prisma + PostgreSQL) si l'hébergement l'exige.
+- Base de données (Prisma + PostgreSQL) si l'hébergement l'exige.
 - Paiement et gestion des commandes.
 - Menu mobile, modification des photos d'un meuble existant, suivi des commandes.

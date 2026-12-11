@@ -1,4 +1,4 @@
-import { Product } from './types'
+import { Category, Product } from './types'
 
 // Meubles de démonstration, utilisés une seule fois pour initialiser le catalogue.
 // Ensuite, les meubles se gèrent depuis /admin (photos, prix, suppression).
@@ -115,4 +115,15 @@ export const seedProducts: Product[] = [
     inStock: true,
     craftTime: '5-6 semaines',
   },
+]
+
+// Catégories de départ : les meubles de démonstration y sont rattachés.
+// Elles se modifient, se suppriment et se complètent depuis /admin.
+export const seedCategories: Category[] = [
+  { id: 'table', name: 'Tables' },
+  { id: 'chaise', name: 'Chaises' },
+  { id: 'armoire', name: 'Armoires' },
+  { id: 'buffet', name: 'Buffets et bibliothèques' },
+  { id: 'lit', name: 'Lits' },
+  { id: 'bureau', name: 'Bureaux' },
 ]

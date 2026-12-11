@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import AdminLogin from '@/components/admin/AdminLogin'
 import AdminPanel from '@/components/admin/AdminPanel'
 import { adminEnabled, isAdmin } from '@/lib/auth'
-import { listProducts } from '@/lib/catalog'
+import { listCategories, listProducts } from '@/lib/catalog'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -29,6 +29,6 @@ export default async function AdminPage() {
 
   if (!isAdmin()) return <AdminLogin />
 
-  const products = await listProducts()
-  return <AdminPanel products={products} />
+  const [products, categories] = await Promise.all([listProducts(), listCategories()])
+  return <AdminPanel products={products} categories={categories} />
 }

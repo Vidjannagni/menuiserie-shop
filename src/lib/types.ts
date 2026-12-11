@@ -1,18 +1,40 @@
-export type ProductCategory = 'table' | 'chaise' | 'armoire' | 'buffet' | 'lit' | 'bureau'
-
-export interface Product {
+// Catégorie créée depuis /admin ; l'id est un identifiant court dérivé du nom (ex. « tables-basses »)
+export interface Category {
   id: string
   name: string
-  // La catégorie est facultative : elle sera définie plus tard
-  category?: ProductCategory
+}
+
+// Caractéristique libre d'un meuble, ex. { label: 'Finition', value: 'Huile naturelle' }
+export interface Characteristic {
+  label: string
+  value: string
+}
+
+export interface Dimensions {
+  width: number // largeur, cm
+  height: number // hauteur, cm
+  depth: number // profondeur, cm
+}
+
+// Informations facultatives qui décrivent un meuble
+export interface ProductDetails {
+  category?: string // id d'une Category
+  material?: string
+  craftTime?: string // ex: "3-4 semaines"
+  dimensions?: Dimensions
+  characteristics?: Characteristic[]
+}
+
+export interface Product extends ProductDetails {
+  id: string
+  name: string
   price: number // en MAD
   description: string
-  material?: string
-  dimensions?: { width: number; height: number; depth: number }
   images: string[] // chemins publics, ex. /media/abc123.jpg ou /images/xxx.jpg
   featured: boolean
   inStock: boolean
-  craftTime?: string // ex: "3-4 semaines"
+  // Nom de la catégorie, ajouté à la lecture (non enregistré dans products.json)
+  categoryName?: string
 }
 
 export interface CartItem {

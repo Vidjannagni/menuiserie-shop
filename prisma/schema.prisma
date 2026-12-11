@@ -10,15 +10,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Category {
-  TABLE
-  CHAISE
-  ARMOIRE
-  BUFFET
-  LIT
-  BUREAU
-}
-
 enum OrderStatus {
   PENDING
   CONFIRMED
@@ -37,10 +28,18 @@ model User {
   createdAt DateTime @default(now())
 }
 
+// Catégorie créée depuis l'administration (id = identifiant court dérivé du nom)
+model Category {
+  id       String    @id
+  name     String    @unique
+  products Product[]
+}
+
 model Product {
   id          String      @id @default(cuid())
   name        String
-  category    Category?
+  category    Category?   @relation(fields: [categoryId], references: [id])
+  categoryId  String?
   price       Int // en MAD
   description String
   material    String?
@@ -51,6 +50,7 @@ model Product {
   featured    Boolean     @default(false)
   inStock     Boolean     @default(true)
   craftTime   String?
+  characteristics Json? // [{ label, value }]
   items       OrderItem[]
   createdAt   DateTime    @default(now())
 }

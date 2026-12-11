@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { isAdmin } from '@/lib/auth'
-import { createProduct, detectImage, saveImage } from '@/lib/catalog'
+import { createProduct, detectImage, listCategories, saveImage } from '@/lib/catalog'
 import {
   MAX_DESCRIPTION_LENGTH,
   MAX_IMAGES,
@@ -9,6 +9,7 @@ import {
   MAX_NAME_LENGTH,
   MAX_PRICE,
 } from '@/lib/limits'
+import { parseDetailFields } from '@/lib/validation'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -17,7 +18,8 @@ function fail(error: string, status = 400) {
   return NextResponse.json({ error }, { status })
 }
 
-// Ajoute un meuble : nom, prix, description facultative et 1 à 8 photos
+// Ajoute un meuble : nom, prix, 1 à 8 photos, et en option description, catégorie,
+// matériau, dimensions, délai et caractéristiques (champ « details » au format JSON)
 export async function POST(req: Request) {
   if (!isAdmin()) return fail('Session expirée. Reconnectez-vous.', 401)
 
@@ -42,6 +44,22 @@ export async function POST(req: Request) {
   if (files.length === 0) return fail('Ajoutez au moins une photo.')
   if (files.length > MAX_IMAGES) return fail(`Ajoutez ${MAX_IMAGES} photos au maximum.`)
 
+  let rawDetails: Record<string, unknown> = {}
+  const detailsField = form.get('details')
+  if (typeof detailsField === 'string' && detailsField.trim()) {
+    try {
+      const parsed: unknown = JSON.parse(detailsField)
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        rawDetails = parsed as Record<string, unknown>
+      }
+    } catch {
+      return fail('Requête invalide.')
+    }
+  }
+  const categoryIds = new Set((await listCategories()).map((c) => c.id))
+  const details = parseDetailFields(rawDetails, categoryIds)
+  if (!details.ok) return fail(details.error)
+
   // Tout est vérifié avant d'écrire quoi que ce soit sur le disque
   const checked: { buf: Buffer; ext: 'jpg' | 'png' | 'webp' }[] = []
   for (const file of files) {
@@ -55,6 +73,6 @@ export async function POST(req: Request) {
   const images: string[] = []
   for (const { buf, ext } of checked) images.push(await saveImage(buf, ext))
 
-  const product = await createProduct({ name, price, description, featured, images })
+  const product = await createProduct({ name, price, description, featured, images, details: details.value })
   return NextResponse.json({ product }, { status: 201 })
 }

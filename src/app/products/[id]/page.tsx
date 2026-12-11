@@ -42,6 +42,7 @@ export default async function ProductPage({ params }: PageProps) {
     })
   }
   if (product.craftTime) details.push({ label: 'Fabrication', value: product.craftTime })
+  product.characteristics?.forEach((c) => details.push({ label: c.label, value: c.value }))
 
   return (
     <div className="max-w-content mx-auto px-gutter py-12">
@@ -50,6 +51,17 @@ export default async function ProductPage({ params }: PageProps) {
           Catalogue
         </Link>
         <span className="mx-2" aria-hidden="true">/</span>
+        {product.category && product.categoryName && (
+          <>
+            <Link
+              href={`/products?categorie=${encodeURIComponent(product.category)}`}
+              className="hover:text-walnut underline underline-offset-4"
+            >
+              {product.categoryName}
+            </Link>
+            <span className="mx-2" aria-hidden="true">/</span>
+          </>
+        )}
         <span className="text-walnut">{product.name}</span>
       </nav>
 

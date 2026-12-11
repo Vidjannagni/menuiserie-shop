@@ -5,16 +5,18 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Button from '@/components/ui/Button'
-import { Product } from '@/lib/types'
+import { Category, Product } from '@/lib/types'
+import ProductDetailsFields, { DetailsState, detailsFromProduct, detailsToPayload } from './ProductDetailsFields'
 
 const field = 'w-full bg-sand border border-grain rounded px-3 py-1.5 font-sans text-sm text-walnut'
 
-export default function ProductRow({ product }: { product: Product }) {
+export default function ProductRow({ product, categories }: { product: Product; categories: Category[] }) {
   const router = useRouter()
   const [name, setName] = useState(product.name)
   const [price, setPrice] = useState(String(product.price))
   const [description, setDescription] = useState(product.description)
   const [featured, setFeatured] = useState(product.featured)
+  const [details, setDetails] = useState<DetailsState>(detailsFromProduct(product))
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -23,7 +25,8 @@ export default function ProductRow({ product }: { product: Product }) {
     name !== product.name ||
     Number(price) !== product.price ||
     description !== product.description ||
-    featured !== product.featured
+    featured !== product.featured ||
+    JSON.stringify(detailsToPayload(details)) !== JSON.stringify(detailsToPayload(detailsFromProduct(product)))
 
   async function call(url: string, init: RequestInit): Promise<boolean> {
     setBusy(true)
@@ -47,7 +50,7 @@ export default function ProductRow({ product }: { product: Product }) {
     const ok = await call(`/api/admin/products/${product.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, price: Number(price), description, featured }),
+      body: JSON.stringify({ name, price: Number(price), description, featured, ...detailsToPayload(details) }),
     })
     if (ok) {
       setMessage('Enregistré')
@@ -113,6 +116,21 @@ export default function ProductRow({ product }: { product: Product }) {
           onChange={(e) => setDescription(e.target.value)}
           className={`${field} mt-3`}
         />
+
+        <details className="mt-3 group">
+          <summary className="cursor-pointer font-sans text-sm text-teak underline underline-offset-4 w-fit">
+            Catégorie et caractéristiques
+            {product.categoryName ? ` (${product.categoryName})` : ''}
+          </summary>
+          <div className="mt-4 bg-ash rounded p-4">
+            <ProductDetailsFields
+              value={details}
+              onChange={setDetails}
+              categories={categories}
+              idPrefix={`row-${product.id}`}
+            />
+          </div>
+        </details>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           <label className="flex items-center gap-2 font-sans text-sm text-iron">
