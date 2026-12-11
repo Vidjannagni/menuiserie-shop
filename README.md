@@ -50,4 +50,4 @@ prisma/schema.prisma   Schéma de base de données pour la suite
 
 - Définir les catégories, puis la base de données (Prisma + PostgreSQL) si l'hébergement l'exige.
 - Paiement et gestion des commandes.
-- Menu mobile, galerie multi-photos par produit, back-office pour l'atelier.
+- Menu mobile, modification des photos d'un meuble existant, suivi des commandes.
