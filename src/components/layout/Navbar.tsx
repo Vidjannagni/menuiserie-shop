@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { ShoppingBag } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
+import Logo from './Logo'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -24,58 +25,41 @@ export default function Navbar() {
   return (
     <header
       className={[
-        'sticky top-0 z-50 bg-sand transition-shadow duration-200',
+        'sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-line transition-shadow duration-200',
         scrolled ? 'shadow-sm' : '',
       ].join(' ')}
     >
       <nav className="max-w-content mx-auto px-gutter flex items-center justify-between h-16">
-        {/* Logo */}
-        <Link href="/" className="flex flex-col leading-none group">
-          <span className="font-display text-lg font-bold text-walnut group-hover:text-teak transition-colors">
-            Atelier Bois
-          </span>
-          <span className="font-sans text-2xs text-iron tracking-widest">
-            Menuiserie artisanale
-          </span>
+        <Link href="/" aria-label="Atelier Bois, accueil">
+          <Logo />
         </Link>
 
-        {/* Liens de navigation */}
-        <ul className="hidden md:flex items-center gap-8 font-sans text-sm text-iron">
+        <ul className="hidden md:flex items-center gap-8 font-sans text-sm text-slate">
           <li>
-            <Link
-              href="/"
-              className="hover:text-walnut transition-colors"
-            >
+            <Link href="/" className="hover:text-navy transition-colors">
               Accueil
             </Link>
           </li>
           <li>
-            <Link
-              href="/products"
-              className="hover:text-walnut transition-colors"
-            >
+            <Link href="/products" className="hover:text-navy transition-colors">
               Catalogue
             </Link>
           </li>
           <li>
-            <Link
-              href="/about"
-              className="hover:text-walnut transition-colors"
-            >
+            <Link href="/about" className="hover:text-navy transition-colors">
               Notre atelier
             </Link>
           </li>
         </ul>
 
-        {/* Panier */}
         <Link
           href="/cart"
-          className="relative text-iron hover:text-walnut transition-colors"
+          className="relative text-slate hover:text-navy transition-colors"
           aria-label={`Panier — ${itemCount} article${itemCount !== 1 ? 's' : ''}`}
         >
           <ShoppingBag size={22} strokeWidth={1.5} />
           {itemCount > 0 && (
-            <span className="absolute -top-1.5 -right-2 bg-teak text-ash text-2xs font-sans font-medium w-4 h-4 flex items-center justify-center rounded-full">
+            <span className="absolute -top-1.5 -right-2 bg-navy text-white text-2xs font-sans font-medium w-4 h-4 flex items-center justify-center rounded-full">
               {itemCount}
             </span>
           )}

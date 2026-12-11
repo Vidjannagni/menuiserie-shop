@@ -20,12 +20,12 @@ export default function CartPage() {
     return (
       <div className="max-w-content mx-auto px-gutter py-24">
         <h1 className="text-2xl sm:text-3xl font-bold">Votre panier est vide</h1>
-        <p className="mt-3 text-iron max-w-prose">
+        <p className="mt-3 text-slate max-w-prose">
           Parcourez le catalogue et ajoutez les meubles qui vous plaisent.
         </p>
         <Link
           href="/products"
-          className="inline-flex mt-8 px-6 py-3 text-sm font-medium rounded bg-teak text-ash hover:bg-iron transition-colors"
+          className="inline-flex mt-8 px-6 py-3 text-sm font-medium rounded bg-navy text-white hover:bg-slate transition-colors"
         >
           Voir le catalogue
         </Link>
@@ -38,12 +38,12 @@ export default function CartPage() {
       <h1 className="text-2xl sm:text-3xl font-bold mb-10">Panier</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <ul className="lg:col-span-2 divide-y divide-grain">
+        <ul className="lg:col-span-2 divide-y divide-line">
           {items.map(({ product, quantity }) => (
             <li key={product.id} className="flex gap-5 py-6 first:pt-0">
               <Link
                 href={`/products/${product.id}`}
-                className="relative w-24 h-28 sm:w-28 sm:h-32 shrink-0 bg-ash rounded overflow-hidden"
+                className="relative w-24 h-28 sm:w-28 sm:h-32 shrink-0 bg-frost border border-line rounded overflow-hidden"
               >
                 <Image
                   src={product.images[0]}
@@ -59,26 +59,26 @@ export default function CartPage() {
                   <div>
                     <Link
                       href={`/products/${product.id}`}
-                      className="font-display font-bold text-walnut hover:text-teak"
+                      className="font-display font-bold text-navy hover:text-ocean"
                     >
                       {product.name}
                     </Link>
                     {product.craftTime && (
-                      <p className="font-sans text-xs text-iron/70 mt-1">
+                      <p className="font-sans text-xs text-slate/80 mt-1">
                         Fabrication : {product.craftTime}
                       </p>
                     )}
                   </div>
-                  <p className="font-sans text-sm text-walnut whitespace-nowrap">
+                  <p className="font-sans text-sm text-navy whitespace-nowrap">
                     {(product.price * quantity).toLocaleString('fr-MA')} MAD
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between mt-4">
-                  <div className="inline-flex items-center border border-grain rounded">
+                  <div className="inline-flex items-center border border-line rounded">
                     <button
                       onClick={() => updateQuantity(product.id, quantity - 1)}
-                      className="p-2 text-iron hover:text-walnut"
+                      className="p-2 text-slate hover:text-navy"
                       aria-label={`Retirer une unité de ${product.name}`}
                     >
                       <Minus size={14} />
@@ -88,7 +88,7 @@ export default function CartPage() {
                     </span>
                     <button
                       onClick={() => updateQuantity(product.id, quantity + 1)}
-                      className="p-2 text-iron hover:text-walnut"
+                      className="p-2 text-slate hover:text-navy"
                       aria-label={`Ajouter une unité de ${product.name}`}
                     >
                       <Plus size={14} />
@@ -96,7 +96,7 @@ export default function CartPage() {
                   </div>
                   <button
                     onClick={() => removeItem(product.id)}
-                    className="inline-flex items-center gap-1.5 font-sans text-xs text-iron/70 hover:text-walnut"
+                    className="inline-flex items-center gap-1.5 font-sans text-xs text-slate/80 hover:text-navy"
                   >
                     <Trash2 size={14} aria-hidden="true" />
                     Retirer du panier
@@ -107,22 +107,22 @@ export default function CartPage() {
           ))}
         </ul>
 
-        <aside className="bg-ash rounded p-6 h-fit" aria-labelledby="summary-title">
+        <aside className="bg-frost border border-line rounded p-6 h-fit" aria-labelledby="summary-title">
           <h2 id="summary-title" className="font-display text-lg font-bold">
             Récapitulatif
           </h2>
           <div className="mt-5 flex justify-between font-sans text-sm">
-            <span className="text-iron">Sous-total</span>
-            <span className="text-walnut font-medium">{total.toLocaleString('fr-MA')} MAD</span>
+            <span className="text-slate">Sous-total</span>
+            <span className="text-navy font-medium">{total.toLocaleString('fr-MA')} MAD</span>
           </div>
-          <p className="mt-2 font-sans text-xs text-iron/70">
+          <p className="mt-2 font-sans text-xs text-slate/80">
             Livraison calculée à la confirmation de la commande.
           </p>
           <Button className="w-full mt-6" size="lg" onClick={() => setNotice(true)}>
             Passer commande
           </Button>
           {notice && (
-            <p className="mt-4 font-sans text-xs text-iron" role="status">
+            <p className="mt-4 font-sans text-xs text-slate" role="status">
               Le paiement en ligne n&apos;est pas encore disponible. Contactez l&apos;atelier pour
               finaliser votre commande.
             </p>

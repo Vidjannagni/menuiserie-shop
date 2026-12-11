@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: PageProps) {
       value: (
         <>
           {dimensions.width} × {dimensions.depth} × {dimensions.height} cm
-          <span className="block text-xs text-iron/60">largeur × profondeur × hauteur</span>
+          <span className="block text-xs text-slate/80">largeur × profondeur × hauteur</span>
         </>
       ),
     })
@@ -46,8 +46,8 @@ export default async function ProductPage({ params }: PageProps) {
 
   return (
     <div className="max-w-content mx-auto px-gutter py-12">
-      <nav aria-label="Fil d'Ariane" className="font-sans text-sm text-iron/70 mb-8">
-        <Link href="/products" className="hover:text-walnut underline underline-offset-4">
+      <nav aria-label="Fil d'Ariane" className="font-sans text-sm text-slate/80 mb-8">
+        <Link href="/products" className="hover:text-navy underline underline-offset-4">
           Catalogue
         </Link>
         <span className="mx-2" aria-hidden="true">/</span>
@@ -55,14 +55,14 @@ export default async function ProductPage({ params }: PageProps) {
           <>
             <Link
               href={`/products?categorie=${encodeURIComponent(product.category)}`}
-              className="hover:text-walnut underline underline-offset-4"
+              className="hover:text-navy underline underline-offset-4"
             >
               {product.categoryName}
             </Link>
             <span className="mx-2" aria-hidden="true">/</span>
           </>
         )}
-        <span className="text-walnut">{product.name}</span>
+        <span className="text-navy">{product.name}</span>
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -70,19 +70,19 @@ export default async function ProductPage({ params }: PageProps) {
 
         <div className="max-w-xl">
           <h1 className="text-2xl sm:text-3xl font-bold">{product.name}</h1>
-          <p className="mt-4 font-sans text-xl text-walnut">
+          <p className="mt-4 font-sans text-xl text-navy">
             {product.price.toLocaleString('fr-MA')} MAD
           </p>
 
           {product.description && (
-            <p className="mt-6 text-iron leading-body whitespace-pre-line">{product.description}</p>
+            <p className="mt-6 text-slate leading-body whitespace-pre-line">{product.description}</p>
           )}
 
           {details.length > 0 && (
-            <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 font-sans text-sm border-t border-grain pt-6">
+            <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 font-sans text-sm border-t border-line pt-6">
               {details.map(({ label, value }) => (
                 <div key={label} className="contents">
-                  <dt className="text-iron/70">{label}</dt>
+                  <dt className="text-slate/80">{label}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}

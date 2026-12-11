@@ -14,19 +14,19 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={clsx(
           // Base
           'inline-flex items-center justify-center font-sans font-medium transition-all duration-150 cursor-pointer',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teak',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean',
           'disabled:opacity-50 disabled:cursor-not-allowed',
-          // Radius artisanal
+          // Coins arrondis
           'rounded',
           // Variantes
           {
-            // Plein — couleur teak
-            'bg-teak text-ash hover:bg-iron': variant === 'primary',
+            // Plein — marine
+            'bg-navy text-white hover:bg-ocean': variant === 'primary',
             // Contour
-            'border border-walnut text-walnut bg-transparent hover:bg-walnut hover:text-ash':
+            'border border-navy text-navy bg-transparent hover:bg-navy hover:text-white':
               variant === 'outline',
             // Fantôme
-            'text-teak hover:underline underline-offset-4': variant === 'ghost',
+            'text-ocean hover:underline underline-offset-4': variant === 'ghost',
           },
           // Tailles
           {

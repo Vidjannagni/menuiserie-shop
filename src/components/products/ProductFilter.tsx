@@ -46,8 +46,8 @@ export default function ProductFilter({
               className={clsx(
                 'px-4 py-1.5 rounded font-sans text-xs transition-colors duration-150',
                 activeCategory === value
-                  ? 'bg-teak text-ash'
-                  : 'bg-grain/40 text-iron hover:bg-grain'
+                  ? 'bg-navy text-white'
+                  : 'bg-line/40 text-slate hover:bg-line'
               )}
               aria-pressed={activeCategory === value}
             >
@@ -61,14 +61,14 @@ export default function ProductFilter({
 
       {/* Tri */}
       <div className="flex items-center gap-2">
-        <label htmlFor="sort-select" className="font-sans text-xs text-iron/60 whitespace-nowrap">
+        <label htmlFor="sort-select" className="font-sans text-xs text-slate/80 whitespace-nowrap">
           Trier par
         </label>
         <select
           id="sort-select"
           value={activeSortOrder}
           onChange={(e) => onSortChange(e.target.value as SortOrder)}
-          className="bg-ash border border-grain text-iron font-sans text-xs px-3 py-1.5 rounded focus:outline-none focus:ring-1 focus:ring-teak"
+          className="bg-frost border border-line text-slate font-sans text-xs px-3 py-1.5 rounded focus:outline-none focus:ring-1 focus:ring-ocean"
         >
           {sortOptions.map(({ value, label }) => (
             <option key={value} value={value}>

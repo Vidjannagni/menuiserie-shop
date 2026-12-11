@@ -30,7 +30,7 @@ export default function AdminPanel({ products, categories }: Props) {
       <div className="flex items-start justify-between gap-4 mb-10">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold">Administration</h1>
-          <p className="mt-2 text-iron">
+          <p className="mt-2 text-slate">
             Organisez vos catégories, puis ajoutez vos meubles avec leurs photos, leur prix et leurs
             caractéristiques. Ils apparaissent tout de suite sur le site.
           </p>
@@ -38,7 +38,7 @@ export default function AdminPanel({ products, categories }: Props) {
         <button
           type="button"
           onClick={logout}
-          className="font-sans text-sm text-teak underline underline-offset-4 whitespace-nowrap"
+          className="font-sans text-sm text-ocean underline underline-offset-4 whitespace-nowrap bg-paper/90 rounded px-3 py-1"
         >
           Se déconnecter
         </button>
@@ -55,9 +55,9 @@ export default function AdminPanel({ products, categories }: Props) {
           Meubles en ligne ({products.length})
         </h2>
         {products.length === 0 ? (
-          <p className="mt-4 text-iron">Aucun meuble pour l&apos;instant. Ajoutez le premier ci-dessus.</p>
+          <p className="mt-4 text-slate">Aucun meuble pour l&apos;instant. Ajoutez le premier ci-dessus.</p>
         ) : (
-          <ul className="mt-4 divide-y divide-grain max-w-3xl">
+          <ul className="mt-4 divide-y divide-line max-w-3xl">
             {products.map((p) => (
               <ProductRow key={p.id} product={p} categories={categories} />
             ))}

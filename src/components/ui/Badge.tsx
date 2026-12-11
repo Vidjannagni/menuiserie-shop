@@ -10,7 +10,7 @@ export default function Badge({ children, className }: BadgeProps) {
     <span
       className={clsx(
         'inline-block px-2 py-0.5 text-2xs font-sans font-medium',
-        'bg-grain text-iron rounded',
+        'bg-line text-slate rounded',
         className
       )}
     >

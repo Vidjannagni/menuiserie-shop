@@ -12,13 +12,14 @@ export default async function FeaturedProducts() {
           <h2 id="featured-title" className="text-xl sm:text-2xl font-bold">
             Pièces remarquables
           </h2>
-          <p className="mt-2 text-iron max-w-prose">
+          <span aria-hidden="true" className="mt-3 block h-1 w-14 rounded-full bg-blue" />
+          <p className="mt-2 text-slate max-w-prose">
             Une sélection de meubles représentatifs de notre travail.
           </p>
         </div>
         <Link
           href="/products"
-          className="font-sans text-sm text-teak underline underline-offset-4 hover:text-iron"
+          className="font-sans text-sm text-ocean underline underline-offset-4 hover:text-slate"
         >
           Voir tout le catalogue
         </Link>

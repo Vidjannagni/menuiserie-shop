@@ -15,12 +15,12 @@ export default async function AdminPage() {
     return (
       <div className="max-w-content mx-auto px-gutter py-16 max-w-2xl">
         <h1 className="text-2xl sm:text-3xl font-bold">Administration non configurée</h1>
-        <p className="mt-4 text-iron leading-body">
+        <p className="mt-4 text-slate leading-body">
           Choisissez un mot de passe et ajoutez-le dans un fichier <code>.env.local</code> à la
           racine du projet :
         </p>
-        <pre className="mt-4 bg-ash rounded p-4 text-sm overflow-x-auto">ADMIN_PASSWORD=votre-mot-de-passe</pre>
-        <p className="mt-4 text-iron leading-body">
+        <pre className="mt-4 bg-frost border border-line rounded p-4 text-sm overflow-x-auto">ADMIN_PASSWORD=votre-mot-de-passe</pre>
+        <p className="mt-4 text-slate leading-body">
           Redémarrez ensuite le serveur (<code>npm run dev</code>) et rechargez cette page.
         </p>
       </div>

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import { Category } from '@/lib/types'
 
-const field = 'bg-sand border border-grain rounded px-3 py-1.5 font-sans text-sm text-walnut'
+const field = 'bg-paper border border-line rounded px-3 py-1.5 font-sans text-sm text-navy'
 
 async function request(url: string, init: RequestInit): Promise<{ ok: boolean; error?: string; detached?: number }> {
   try {
@@ -67,7 +67,7 @@ function CategoryRow({ category, count }: { category: Category; count: number })
           onChange={(e) => setName(e.target.value)}
           className={`${field} w-56`}
         />
-        <span className="font-sans text-xs text-iron/70 w-20">
+        <span className="font-sans text-xs text-slate/80 w-20">
           {count} meuble{count > 1 ? 's' : ''}
         </span>
         <Button size="sm" onClick={save} disabled={busy || name.trim() === category.name}>
@@ -82,7 +82,7 @@ function CategoryRow({ category, count }: { category: Category; count: number })
           Supprimer
         </button>
         {saved && (
-          <span role="status" className="font-sans text-xs text-teak">
+          <span role="status" className="font-sans text-xs text-ocean">
             Enregistré
           </span>
         )}
@@ -128,7 +128,7 @@ export default function CategoryManager({ categories, counts }: Props) {
       <h2 id="categories-title" className="text-xl font-bold">
         Catégories ({categories.length})
       </h2>
-      <p className="mt-1 font-sans text-sm text-iron">
+      <p className="mt-1 font-sans text-sm text-slate">
         Créez les catégories de votre catalogue, puis choisissez-en une pour chaque meuble.
       </p>
 
@@ -158,7 +158,7 @@ export default function CategoryManager({ categories, counts }: Props) {
       )}
 
       {categories.length > 0 && (
-        <ul className="mt-4 divide-y divide-grain">
+        <ul className="mt-4 divide-y divide-line">
           {categories.map((c) => (
             <CategoryRow key={`${c.id}:${c.name}`} category={c} count={counts[c.id] ?? 0} />
           ))}

@@ -8,7 +8,7 @@ import Button from '@/components/ui/Button'
 import { Category, Product } from '@/lib/types'
 import ProductDetailsFields, { DetailsState, detailsFromProduct, detailsToPayload } from './ProductDetailsFields'
 
-const field = 'w-full bg-sand border border-grain rounded px-3 py-1.5 font-sans text-sm text-walnut'
+const field = 'w-full bg-paper border border-line rounded px-3 py-1.5 font-sans text-sm text-navy'
 
 export default function ProductRow({ product, categories }: { product: Product; categories: Category[] }) {
   const router = useRouter()
@@ -68,7 +68,7 @@ export default function ProductRow({ product, categories }: { product: Product; 
     <li className="flex gap-4 py-5">
       <Link
         href={`/products/${product.id}`}
-        className="relative w-20 h-24 shrink-0 rounded overflow-hidden bg-grain/40"
+        className="relative w-20 h-24 shrink-0 rounded overflow-hidden bg-line/40"
         aria-label={`Voir ${product.name} sur le site`}
       >
         <Image src={product.images[0]} alt="" fill className="object-cover" sizes="80px" />
@@ -118,11 +118,11 @@ export default function ProductRow({ product, categories }: { product: Product; 
         />
 
         <details className="mt-3 group">
-          <summary className="cursor-pointer font-sans text-sm text-teak underline underline-offset-4 w-fit">
+          <summary className="cursor-pointer font-sans text-sm text-ocean underline underline-offset-4 w-fit">
             Catégorie et caractéristiques
             {product.categoryName ? ` (${product.categoryName})` : ''}
           </summary>
-          <div className="mt-4 bg-ash rounded p-4">
+          <div className="mt-4 bg-frost border border-line rounded p-4">
             <ProductDetailsFields
               value={details}
               onChange={setDetails}
@@ -133,7 +133,7 @@ export default function ProductRow({ product, categories }: { product: Product; 
         </details>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <label className="flex items-center gap-2 font-sans text-sm text-iron">
+          <label className="flex items-center gap-2 font-sans text-sm text-slate">
             <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
             En avant sur l&apos;accueil
           </label>
@@ -149,7 +149,7 @@ export default function ProductRow({ product, categories }: { product: Product; 
             Supprimer
           </button>
           {message && (
-            <span role="status" className="font-sans text-xs text-teak">
+            <span role="status" className="font-sans text-xs text-ocean">
               {message}
             </span>
           )}

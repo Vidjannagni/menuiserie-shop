@@ -19,7 +19,7 @@ export default function AboutPage() {
       <section className="max-w-content mx-auto px-gutter py-14 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="max-w-xl">
           <h1 className="text-2xl sm:text-3xl font-bold">Notre atelier</h1>
-          <div className="mt-6 space-y-4 text-iron leading-body">
+          <div className="mt-6 space-y-4 text-slate leading-body">
             <p>
               L&apos;atelier est né en 2012 d&apos;une idée simple : fabriquer des meubles que
               l&apos;on n&apos;a pas besoin de remplacer. Nous travaillons le bois massif, avec des
@@ -36,7 +36,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div className="relative aspect-[4/3] bg-ash rounded overflow-hidden">
+        <div className="relative aspect-[4/3] bg-frost border border-line rounded overflow-hidden">
           <Image
             src="/images/placeholder.jpg"
             alt="Établi de l'atelier"
@@ -47,16 +47,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-ash" aria-labelledby="team-title">
+      <section className="bg-frost" aria-labelledby="team-title">
         <div className="max-w-content mx-auto px-gutter py-16">
           <h2 id="team-title" className="text-xl font-bold mb-8">
             L&apos;équipe
           </h2>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {team.map(({ name, role }) => (
-              <li key={name} className="border-l-2 border-teak pl-5">
-                <p className="font-display font-bold text-walnut">{name}</p>
-                <p className="font-sans text-sm text-iron mt-1">{role}</p>
+              <li key={name} className="border-l-2 border-blue pl-5">
+                <p className="font-display font-bold text-navy">{name}</p>
+                <p className="font-sans text-sm text-slate mt-1">{role}</p>
               </li>
             ))}
           </ul>

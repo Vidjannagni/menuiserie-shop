@@ -45,9 +45,14 @@ prisma/schema.prisma   Schéma de base de données pour la suite
 
 ## Design
 
-- Palette : sable `#E8DFD0`, cendre `#F5F0E8`, noyer `#2C1F14`, teck `#8B6343`, fer `#4A4035`, grain `#D4C4A8`.
-- Typographie : Playfair Display (titres), Inter (texte).
-- Coins à 2 px, une seule animation d'entrée de page, focus clavier visible, mouvement réduit respecté.
+Le style reprend celui de l'affiche PharmaRadar (fournie comme référence) : fonds blancs et bleu très pâle, textes marine, traits et anneaux bleus, coins arrondis. Les logos Centrale et Sothema ne sont pas reproduits : l'appli garde sa marque, Atelier Bois.
+
+- Couleurs (voir `tailwind.config.js`) : marine `#071B59` (texte, boutons), bleu `#079FE5` et cyan `#16C1E8` (traits, anneaux, formes), cartes `#F4FAFF`, bordures `#D8EAF6`.
+- Textes colorés : `ocean` `#066AA3` pour les liens (contraste 5,8:1) et `sky` `#0687C8` pour les grands titres (4:1). Le bleu de marque `#079FE5` n'est utilisé que pour le décor, car il n'atteint pas 3:1 sur blanc.
+- Typographie : Georgia pour les titres, Arial pour le texte, écriture manuscrite (Brush Script MT ou Segoe Script) pour le logo. Ce sont des polices déjà présentes sur l'appareil : rien à télécharger.
+- Décor : grande forme bleue en haut à droite (image de fond dans `globals.css`), traits cyan et trait d'accent bleu, maquette de téléphone sur l'accueil (`components/home/Hero.tsx`) qui affiche un vrai meuble mis en avant.
+- Logo : `components/layout/Logo.tsx`, avec une pastille en cernes de bois.
+- Une seule animation d'entrée de page, focus clavier visible, mouvement réduit respecté.
 
 ## Prochaines étapes
 

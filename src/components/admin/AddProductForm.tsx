@@ -9,7 +9,7 @@ import { Category } from '@/lib/types'
 import ProductDetailsFields, { DetailsState, detailsToPayload, emptyDetails } from './ProductDetailsFields'
 
 const field =
-  'mt-1 w-full bg-ash border border-grain rounded px-3 py-2 font-sans text-sm text-walnut'
+  'mt-1 w-full bg-frost border border-line rounded px-3 py-2 font-sans text-sm text-navy'
 
 export default function AddProductForm({ categories }: { categories: Category[] }) {
   const router = useRouter()
@@ -75,27 +75,27 @@ export default function AddProductForm({ categories }: { categories: Category[] 
   }
 
   return (
-    <form onSubmit={onSubmit} className="bg-ash rounded p-6 max-w-2xl">
+    <form onSubmit={onSubmit} className="bg-frost border border-line rounded p-6 max-w-2xl">
       <h2 className="font-display text-lg font-bold">Ajouter un meuble</h2>
 
       <div className="mt-5">
-        <p className="font-sans text-sm text-iron">
-          Photos <span className="text-iron/60">(JPG, PNG ou WebP, {MAX_IMAGE_MB} Mo max, {MAX_IMAGES} photos max)</span>
+        <p className="font-sans text-sm text-slate">
+          Photos <span className="text-slate/80">(JPG, PNG ou WebP, {MAX_IMAGE_MB} Mo max, {MAX_IMAGES} photos max)</span>
         </p>
         <ul className="mt-2 flex flex-wrap gap-3">
           {previews.map((src, i) => (
-            <li key={src} className="relative w-24 h-24 rounded overflow-hidden bg-grain/40">
+            <li key={src} className="relative w-24 h-24 rounded overflow-hidden bg-line/40">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
               {i === 0 && (
-                <span className="absolute bottom-0 inset-x-0 bg-walnut/70 text-ash text-2xs text-center py-0.5">
+                <span className="absolute bottom-0 inset-x-0 bg-navy/70 text-white text-2xs text-center py-0.5">
                   Photo principale
                 </span>
               )}
               <button
                 type="button"
                 onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
-                className="absolute top-1 right-1 bg-walnut/80 text-ash rounded p-0.5"
+                className="absolute top-1 right-1 bg-navy/80 text-white rounded p-0.5"
                 aria-label={`Retirer la photo ${i + 1}`}
               >
                 <X size={14} />
@@ -107,7 +107,7 @@ export default function AddProductForm({ categories }: { categories: Category[] 
               <button
                 type="button"
                 onClick={() => fileInput.current?.click()}
-                className="w-24 h-24 rounded border border-dashed border-teak text-teak flex flex-col items-center justify-center gap-1 font-sans text-xs hover:bg-grain/30"
+                className="w-24 h-24 rounded border border-dashed border-blue text-ocean flex flex-col items-center justify-center gap-1 font-sans text-xs hover:bg-line/30"
               >
                 <ImagePlus size={20} aria-hidden="true" />
                 Ajouter
@@ -129,7 +129,7 @@ export default function AddProductForm({ categories }: { categories: Category[] 
 
       <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="sm:col-span-2">
-          <label htmlFor="new-name" className="font-sans text-sm text-iron">
+          <label htmlFor="new-name" className="font-sans text-sm text-slate">
             Nom du meuble
           </label>
           <input
@@ -142,7 +142,7 @@ export default function AddProductForm({ categories }: { categories: Category[] 
           />
         </div>
         <div>
-          <label htmlFor="new-price" className="font-sans text-sm text-iron">
+          <label htmlFor="new-price" className="font-sans text-sm text-slate">
             Prix (MAD)
           </label>
           <input
@@ -160,8 +160,8 @@ export default function AddProductForm({ categories }: { categories: Category[] 
       </div>
 
       <div className="mt-4">
-        <label htmlFor="new-description" className="font-sans text-sm text-iron">
-          Description <span className="text-iron/60">(facultative)</span>
+        <label htmlFor="new-description" className="font-sans text-sm text-slate">
+          Description <span className="text-slate/80">(facultative)</span>
         </label>
         <textarea
           id="new-description"
@@ -173,7 +173,7 @@ export default function AddProductForm({ categories }: { categories: Category[] 
         />
       </div>
 
-      <div className="mt-6 border-t border-grain pt-5">
+      <div className="mt-6 border-t border-line pt-5">
         <ProductDetailsFields
           value={details}
           onChange={setDetails}
@@ -182,7 +182,7 @@ export default function AddProductForm({ categories }: { categories: Category[] 
         />
       </div>
 
-      <label className="mt-6 flex items-center gap-2 font-sans text-sm text-iron">
+      <label className="mt-6 flex items-center gap-2 font-sans text-sm text-slate">
         <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
         Mettre en avant sur la page d&apos;accueil
       </label>
@@ -193,7 +193,7 @@ export default function AddProductForm({ categories }: { categories: Category[] 
         </p>
       )}
       {done && (
-        <p role="status" className="mt-4 font-sans text-sm text-teak">
+        <p role="status" className="mt-4 font-sans text-sm text-ocean">
           {done}
         </p>
       )}

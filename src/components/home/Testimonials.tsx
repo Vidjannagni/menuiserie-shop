@@ -23,19 +23,20 @@ const testimonials = [
 export default function Testimonials() {
   return (
     <section className="max-w-content mx-auto px-gutter py-20" aria-labelledby="testimonials-title">
-      <h2 id="testimonials-title" className="text-xl sm:text-2xl font-bold mb-10">
+      <h2 id="testimonials-title" className="text-xl sm:text-2xl font-bold">
         Ce que disent nos clients
       </h2>
+      <span aria-hidden="true" className="mt-3 mb-10 block h-1 w-14 rounded-full bg-blue" />
       <ul className="grid grid-cols-1 md:grid-cols-3 gap-10">
         {testimonials.map(({ quote, author, detail }) => (
           <li key={author}>
             <figure>
-              <blockquote className="font-display italic text-lg text-walnut leading-snug">
+              <blockquote className="font-display italic text-lg text-navy leading-snug">
                 « {quote} »
               </blockquote>
               <figcaption className="mt-4 font-sans text-sm">
-                <span className="font-medium text-walnut">{author}</span>
-                <span className="block text-iron/70">{detail}</span>
+                <span className="font-medium text-navy">{author}</span>
+                <span className="block text-slate/80">{detail}</span>
               </figcaption>
             </figure>
           </li>

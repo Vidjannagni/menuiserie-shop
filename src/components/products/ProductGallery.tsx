@@ -15,7 +15,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
 
   return (
     <div>
-      <div className="relative aspect-[4/5] bg-ash rounded overflow-hidden">
+      <div className="relative aspect-[4/5] bg-frost border border-line rounded overflow-hidden">
         <Image
           src={images[current]}
           alt={images.length > 1 ? `${name}, photo ${current + 1} sur ${images.length}` : name}
@@ -36,7 +36,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
                 aria-current={i === current}
                 className={clsx(
                   'relative block w-16 h-20 rounded overflow-hidden border-2',
-                  i === current ? 'border-teak' : 'border-transparent opacity-70 hover:opacity-100'
+                  i === current ? 'border-blue' : 'border-transparent opacity-70 hover:opacity-100'
                 )}
               >
                 <Image src={src} alt="" fill className="object-cover" sizes="64px" />

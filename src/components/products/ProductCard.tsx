@@ -11,7 +11,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Link
       href={`/products/${product.id}`}
-      className="group flex flex-col bg-ash rounded overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-1"
+      className="group flex flex-col bg-frost border border-line rounded overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-1"
       aria-label={`Voir ${product.name}`}
     >
       {/* Image — 70% de la hauteur de la carte */}
@@ -25,8 +25,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         />
         {/* Indicateur rupture de stock */}
         {!product.inStock && (
-          <div className="absolute inset-0 bg-walnut/40 flex items-center justify-center">
-            <span className="font-sans text-xs text-ash bg-walnut px-3 py-1 rounded">
+          <div className="absolute inset-0 bg-navy/40 flex items-center justify-center">
+            <span className="font-sans text-xs text-white bg-navy px-3 py-1 rounded">
               Sur commande uniquement
             </span>
           </div>
@@ -37,16 +37,16 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="flex flex-col gap-2 p-4 flex-1 justify-between">
         <div>
           {product.categoryName && <Badge>{product.categoryName}</Badge>}
-          <h3 className="font-display text-base font-bold text-walnut mt-2 leading-snug">
+          <h3 className="font-display text-base font-bold text-navy mt-2 leading-snug">
             {product.name}
           </h3>
         </div>
         <div className="flex items-center justify-between">
-          <span className="font-sans text-sm text-iron">
+          <span className="font-sans text-sm text-slate">
             {product.price.toLocaleString('fr-MA')} MAD
           </span>
           {product.craftTime && (
-            <span className="font-sans text-2xs text-iron/60">{product.craftTime}</span>
+            <span className="font-sans text-2xs text-slate/80">{product.craftTime}</span>
           )}
         </div>
       </div>

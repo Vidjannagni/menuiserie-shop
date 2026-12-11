@@ -37,7 +37,7 @@ export default function AdminLogin() {
     <div className="max-w-content mx-auto px-gutter py-16">
       <form onSubmit={onSubmit} className="max-w-sm">
         <h1 className="text-2xl sm:text-3xl font-bold">Administration</h1>
-        <label htmlFor="admin-password" className="block mt-8 font-sans text-sm text-iron">
+        <label htmlFor="admin-password" className="block mt-8 font-sans text-sm text-slate">
           Mot de passe
         </label>
         <input
@@ -47,7 +47,7 @@ export default function AdminLogin() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 w-full bg-ash border border-grain rounded px-3 py-2 font-sans text-sm"
+          className="mt-1 w-full bg-frost border border-line rounded px-3 py-2 font-sans text-sm"
         />
         {error && (
           <p role="alert" className="mt-3 font-sans text-sm text-[#8a2b1d]">

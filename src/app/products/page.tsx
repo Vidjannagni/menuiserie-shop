@@ -21,7 +21,7 @@ export default async function ProductsPage({
     <div className="max-w-content mx-auto px-gutter py-14">
       <header className="mb-10 max-w-2xl">
         <h1 className="text-2xl sm:text-3xl font-bold">Catalogue</h1>
-        <p className="mt-3 text-iron leading-body">
+        <p className="mt-3 text-slate leading-body">
           Chaque meuble est fabriqué avec soin dans notre atelier. Contactez-nous pour connaître le
           délai de fabrication et les possibilités sur mesure.
         </p>

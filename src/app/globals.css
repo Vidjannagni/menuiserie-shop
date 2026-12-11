@@ -3,43 +3,65 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --sand: #e8dfd0;
-    --walnut: #2c1f14;
-    --teak: #8b6343;
-    --ash: #f5f0e8;
-    --iron: #4a4035;
-    --grain: #d4c4a8;
-    --font-playfair: 'Playfair Display';
-    --font-inter: 'Inter Variable';
-  }
-
   html {
     scroll-behavior: smooth;
   }
 
+  /* Fond de l'affiche : grande forme bleue en haut à droite (image de fond, donc sans débordement de page),
+     puis blanc au centre et bleu très pâle sur les bords */
   body {
-    @apply bg-sand text-walnut font-sans;
+    @apply text-navy font-sans;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    background-color: #fff;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 520'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b9eaff'/%3E%3Cstop offset='1' stop-color='%2320b7ed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='320' cy='260' rx='250' ry='170' fill='url(%23g)' opacity='.65' transform='rotate(25 320 260)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 40%, #fff 25%, #f5faff 68%, #dff3ff 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: right -240px top -240px, center;
+    background-size: 640px 520px, auto;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display text-walnut;
+    @apply font-display text-navy;
     line-height: 1.15;
   }
 
   /* Focus clavier visible partout */
   :focus-visible {
-    outline: 2px solid var(--teak);
+    outline: 2px solid #066aa3;
     outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--grain);
-    color: var(--walnut);
+    background: #b9eaff;
+    color: #071b59;
+  }
+}
+
+@layer components {
+  /* Maquette de téléphone de la page d'accueil */
+  .phone {
+    width: clamp(260px, 36vw, 365px);
+    min-height: 390px;
+    padding: 10px;
+    border: 5px solid #303641;
+    outline: 2px solid #a4bdd1;
+    border-radius: 43px 43px 0 0;
+    background: #10151e;
+    box-shadow: 0 0 0 2px #d9e6f0, 0 -5px 18px #8da6bd;
+    transform: rotate(-3deg);
+  }
+
+  .phone-screen {
+    min-height: 365px;
+    padding: 22px 14px;
+    border-radius: 31px 31px 0 0;
+    text-align: left;
+    background: #fff;
+    overflow: hidden;
   }
 }
 

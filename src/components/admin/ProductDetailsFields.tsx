@@ -43,8 +43,8 @@ export function detailsToPayload(d: DetailsState) {
 }
 
 const field =
-  'mt-1 w-full bg-sand border border-grain rounded px-3 py-1.5 font-sans text-sm text-walnut'
-const label = 'font-sans text-sm text-iron'
+  'mt-1 w-full bg-paper border border-line rounded px-3 py-1.5 font-sans text-sm text-navy'
+const label = 'font-sans text-sm text-slate'
 
 interface Props {
   value: DetailsState
@@ -82,7 +82,7 @@ export default function ProductDetailsFields({ value, onChange, categories, idPr
           ))}
         </select>
         {categories.length === 0 && (
-          <p className="mt-1 font-sans text-xs text-iron/70">
+          <p className="mt-1 font-sans text-xs text-slate/80">
             Aucune catégorie pour l&apos;instant. Créez-en une dans la section Catégories.
           </p>
         )}
@@ -128,7 +128,7 @@ export default function ProductDetailsFields({ value, onChange, categories, idPr
             ] as const
           ).map(([key, text]) => (
             <div key={key}>
-              <label htmlFor={`${idPrefix}-${key}`} className="font-sans text-xs text-iron/70">
+              <label htmlFor={`${idPrefix}-${key}`} className="font-sans text-xs text-slate/80">
                 {text}
               </label>
               <input
@@ -144,7 +144,7 @@ export default function ProductDetailsFields({ value, onChange, categories, idPr
             </div>
           ))}
         </div>
-        <p className="mt-1 font-sans text-xs text-iron/60">Renseignez les trois dimensions, ou aucune.</p>
+        <p className="mt-1 font-sans text-xs text-slate/80">Renseignez les trois dimensions, ou aucune.</p>
       </fieldset>
 
       <fieldset>
@@ -159,7 +159,7 @@ export default function ProductDetailsFields({ value, onChange, categories, idPr
                   maxLength={60}
                   value={row.label}
                   onChange={(e) => setRow(i, 'label', e.target.value)}
-                  className="w-2/5 bg-sand border border-grain rounded px-3 py-1.5 font-sans text-sm text-walnut"
+                  className="w-2/5 bg-paper border border-line rounded px-3 py-1.5 font-sans text-sm text-navy"
                 />
                 <input
                   aria-label={`Valeur de la caractéristique ${i + 1}`}
@@ -167,7 +167,7 @@ export default function ProductDetailsFields({ value, onChange, categories, idPr
                   maxLength={200}
                   value={row.value}
                   onChange={(e) => setRow(i, 'value', e.target.value)}
-                  className="flex-1 bg-sand border border-grain rounded px-3 py-1.5 font-sans text-sm text-walnut"
+                  className="flex-1 bg-paper border border-line rounded px-3 py-1.5 font-sans text-sm text-navy"
                 />
                 <button
                   type="button"
@@ -177,7 +177,7 @@ export default function ProductDetailsFields({ value, onChange, categories, idPr
                       value.characteristics.filter((_, j) => j !== i)
                     )
                   }
-                  className="p-1.5 text-iron hover:text-walnut"
+                  className="p-1.5 text-slate hover:text-navy"
                   aria-label={`Retirer la caractéristique ${i + 1}`}
                 >
                   <X size={16} />
@@ -190,7 +190,7 @@ export default function ProductDetailsFields({ value, onChange, categories, idPr
           <button
             type="button"
             onClick={() => set('characteristics', [...value.characteristics, { label: '', value: '' }])}
-            className="mt-2 inline-flex items-center gap-1.5 font-sans text-sm text-teak underline underline-offset-4"
+            className="mt-2 inline-flex items-center gap-1.5 font-sans text-sm text-ocean underline underline-offset-4"
           >
             <Plus size={14} aria-hidden="true" />
             Ajouter une caractéristique
