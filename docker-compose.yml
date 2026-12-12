@@ -1,0 +1,31 @@
+# Lancement : docker compose up -d --build
+# Deux services : le site (app) et Caddy (HTTPS automatique devant le site).
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Renseignez ADMIN_PASSWORD dans le fichier .env}
+    volumes:
+      - atelier-data:/app/data
+    # Pas de port publié : seul Caddy joint le site, sur le réseau interne
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Renseignez SITE_DOMAIN dans le fichier .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  atelier-data:
+  caddy-data:
+  caddy-config:

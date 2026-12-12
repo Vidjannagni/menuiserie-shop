@@ -1,0 +1,18 @@
+# Caddy obtient et renouvelle tout seul le certificat HTTPS du domaine.
+{$SITE_DOMAIN} {
+	encode gzip zstd
+
+	# Taille maximale d'un envoi : 8 photos de 8 Mo + le reste du formulaire
+	request_body {
+		max_size 70MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy app:3000
+}

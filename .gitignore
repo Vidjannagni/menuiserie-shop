@@ -38,3 +38,4 @@ prisma/migrations/
 
 # données de l'atelier (meubles et photos téléversés depuis /admin)
 /data/
+/sauvegardes/
