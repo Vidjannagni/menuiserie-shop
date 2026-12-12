@@ -18,7 +18,7 @@ export default async function Hero() {
       <div
         aria-hidden="true"
         className="absolute -z-10 -bottom-[110px] -left-[5%] w-[110%] h-[260px] -skew-y-[5deg]"
-        style={{ background: 'linear-gradient(0deg, #bce8ff, #edf8ff 70%, transparent)' }}
+        style={{ background: 'linear-gradient(0deg, #cdeab8, #f0f9ea 70%, transparent)' }}
       />
 
       <h1

@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getProduct, getSimilarProducts } from '@/lib/catalog'
 import AddToCartButton from '@/components/products/AddToCartButton'
+import AskWhatsAppButton from '@/components/products/AskWhatsAppButton'
+import { getSettings } from '@/lib/settings'
 import ProductGallery from '@/components/products/ProductGallery'
 import ProductGrid from '@/components/products/ProductGrid'
 import { formatPrice } from '@/lib/format'
@@ -23,6 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProductPage({ params }: PageProps) {
   const product = await getProduct(params.id)
+  const settings = await getSettings()
   if (!product) notFound()
 
   const similar = await getSimilarProducts(product)
@@ -91,7 +94,14 @@ export default async function ProductPage({ params }: PageProps) {
           )}
 
           <div className="mt-8">
-            <AddToCartButton product={product} />
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <AddToCartButton product={product} />
+              <AskWhatsAppButton
+                whatsapp={settings.whatsapp}
+                name={product.name}
+                price={product.price}
+              />
+            </div>
           </div>
         </div>
       </div>

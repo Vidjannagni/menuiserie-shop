@@ -7,16 +7,16 @@
     scroll-behavior: smooth;
   }
 
-  /* Fond de l'affiche : grande forme bleue en haut à droite (image de fond, donc sans débordement de page),
-     puis blanc au centre et bleu très pâle sur les bords */
+  /* Fond de l'affiche : grande forme verte en haut à droite (image de fond, donc sans débordement de page),
+     puis blanc au centre et vert très pâle sur les bords */
   body {
     @apply text-navy font-sans;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     background-color: #fff;
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 520'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b9eaff'/%3E%3Cstop offset='1' stop-color='%2320b7ed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='320' cy='260' rx='250' ry='170' fill='url(%23g)' opacity='.65' transform='rotate(25 320 260)'/%3E%3C/svg%3E"),
-      radial-gradient(ellipse at 50% 40%, #fff 25%, #f5faff 68%, #dff3ff 100%);
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 520'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23cdeab8'/%3E%3Cstop offset='1' stop-color='%2385c95a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='320' cy='260' rx='250' ry='170' fill='url(%23g)' opacity='.65' transform='rotate(25 320 260)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 40%, #fff 25%, #f6fbf3 68%, #e1f2da 100%);
     background-repeat: no-repeat, no-repeat;
     background-position: right -240px top -240px, center;
     background-size: 640px 520px, auto;
@@ -31,13 +31,13 @@
 
   /* Focus clavier visible partout */
   :focus-visible {
-    outline: 2px solid #066aa3;
+    outline: 2px solid #1E7A32;
     outline-offset: 2px;
   }
 
   ::selection {
-    background: #b9eaff;
-    color: #071b59;
+    background: #cdeab8;
+    color: #0F3D1E;
   }
 }
 
@@ -48,10 +48,10 @@
     min-height: 390px;
     padding: 10px;
     border: 5px solid #303641;
-    outline: 2px solid #a4bdd1;
+    outline: 2px solid #a9c4a6;
     border-radius: 43px 43px 0 0;
     background: #10151e;
-    box-shadow: 0 0 0 2px #d9e6f0, 0 -5px 18px #8da6bd;
+    box-shadow: 0 0 0 2px #dcebd8, 0 -5px 18px #8fae8e;
     transform: rotate(-3deg);
   }
 

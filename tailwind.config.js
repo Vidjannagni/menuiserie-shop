@@ -10,17 +10,17 @@ module.exports = {
       colors: {
         // Fonds
         paper: '#FFFFFF',
-        frost: '#F4FAFF', // cartes et sections alternées
-        mist: '#EAF5FC',
-        line: '#D8EAF6', // bordures et séparateurs
+        frost: '#F3FAF1', // cartes et sections alternées
+        mist: '#E7F4E4',
+        line: '#D2E7CE', // bordures et séparateurs
         // Texte
-        navy: '#071B59', // texte principal, boutons pleins, pied de page
-        slate: '#2A3B73', // texte secondaire
-        ocean: '#066AA3', // liens et petits textes colorés (contraste 5,8:1 sur blanc)
-        sky: '#0687C8', // grands titres colorés (contraste 4:1 sur blanc)
+        navy: '#0F3D1E', // vert forêt : texte principal, boutons pleins, pied de page
+        slate: '#2D5236', // texte secondaire
+        ocean: '#1E7A32', // liens et petits textes colorés (contraste 5,4:1 sur blanc)
+        sky: '#2E8B3E', // grands titres colorés (contraste 4,3:1 sur blanc)
         // Décor : traits, anneaux, formes (pas pour du texte)
-        blue: '#079FE5',
-        cyan: '#16C1E8',
+        blue: '#4CAF50',
+        cyan: '#8CCB5E',
       },
       fontFamily: {
         display: ['Georgia', '"Times New Roman"', 'serif'],

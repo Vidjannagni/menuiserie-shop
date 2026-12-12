@@ -4,14 +4,14 @@ import clsx from 'clsx'
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={clsx('overflow-visible', className)} aria-hidden="true">
-      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#079FE5" strokeWidth="4" />
-      <circle cx="50" cy="50" r="40" fill="none" stroke="#55CDE9" strokeWidth="3" />
-      <circle cx="50" cy="50" r="30" fill="none" stroke="#071B59" strokeWidth="2" />
-      <circle cx="50" cy="50" r="21" fill="none" stroke="#071B59" strokeWidth="2" />
-      <circle cx="50" cy="50" r="12" fill="none" stroke="#071B59" strokeWidth="2" />
-      <circle cx="50" cy="50" r="4" fill="#071B59" />
-      <line x1="-17" y1="50" x2="117" y2="50" stroke="#071B59" strokeWidth="1.5" />
-      <line x1="50" y1="-17" x2="50" y2="117" stroke="#071B59" strokeWidth="1.5" />
+      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#4CAF50" strokeWidth="4" />
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#9BD87A" strokeWidth="3" />
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#0F3D1E" strokeWidth="2" />
+      <circle cx="50" cy="50" r="21" fill="none" stroke="#0F3D1E" strokeWidth="2" />
+      <circle cx="50" cy="50" r="12" fill="none" stroke="#0F3D1E" strokeWidth="2" />
+      <circle cx="50" cy="50" r="4" fill="#0F3D1E" />
+      <line x1="-17" y1="50" x2="117" y2="50" stroke="#0F3D1E" strokeWidth="1.5" />
+      <line x1="50" y1="-17" x2="50" y2="117" stroke="#0F3D1E" strokeWidth="1.5" />
     </svg>
   )
 }

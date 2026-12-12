@@ -49,12 +49,12 @@ prisma/schema.prisma   Schéma de base de données pour la suite
 
 ## Design
 
-Le style reprend celui de l'affiche PharmaRadar (fournie comme référence) : fonds blancs et bleu très pâle, textes marine, traits et anneaux bleus, coins arrondis. Les logos Centrale et Sothema ne sont pas reproduits : l'appli garde sa marque, Atelier Bois.
+Le style reprend celui de l'affiche PharmaRadar (fournie comme référence), mais en vert feuille : fonds blancs et vert très pâle, textes vert forêt, traits et anneaux verts, coins arrondis. Les logos Centrale et Sothema ne sont pas reproduits : l'appli garde sa marque, Atelier Bois.
 
-- Couleurs (voir `tailwind.config.js`) : marine `#071B59` (texte, boutons), bleu `#079FE5` et cyan `#16C1E8` (traits, anneaux, formes), cartes `#F4FAFF`, bordures `#D8EAF6`.
-- Textes colorés : `ocean` `#066AA3` pour les liens (contraste 5,8:1) et `sky` `#0687C8` pour les grands titres (4:1). Le bleu de marque `#079FE5` n'est utilisé que pour le décor, car il n'atteint pas 3:1 sur blanc.
+- Couleurs (voir `tailwind.config.js`) : vert forêt `#0F3D1E` (texte, boutons, nom de jeton `navy`), vert feuille `#4CAF50` et vert tendre `#8CCB5E` (traits, anneaux, formes), cartes `#F3FAF1`, bordures `#D2E7CE`. Les noms de jetons (`navy`, `ocean`, `sky`, `blue`, `cyan`) viennent de la première version bleue et n'ont pas changé.
+- Textes colorés : `ocean` `#1E7A32` pour les liens (contraste 5,4:1) et `sky` `#2E8B3E` pour les grands titres (4,3:1). Le vert de marque `#4CAF50` n'est utilisé que pour le décor, car il n'atteint pas 3:1 sur blanc.
 - Typographie : Georgia pour les titres, Arial pour le texte, écriture manuscrite (Brush Script MT ou Segoe Script) pour le logo. Ce sont des polices déjà présentes sur l'appareil : rien à télécharger.
-- Décor : grande forme bleue en haut à droite (image de fond dans `globals.css`), traits cyan et trait d'accent bleu, maquette de téléphone sur l'accueil (`components/home/Hero.tsx`) qui affiche un vrai meuble mis en avant.
+- Décor : grande forme verte en haut à droite (image de fond dans `globals.css`), traits vert tendre et trait d'accent vert, maquette de téléphone sur l'accueil (`components/home/Hero.tsx`) qui affiche un vrai meuble mis en avant.
 - Logo : `components/layout/Logo.tsx`, avec une pastille en cernes de bois.
 - Une seule animation d'entrée de page, focus clavier visible, mouvement réduit respecté.
 
