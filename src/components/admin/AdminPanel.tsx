@@ -1,17 +1,19 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { Category, Product } from '@/lib/types'
+import { Category, Product, Settings } from '@/lib/types'
 import AddProductForm from './AddProductForm'
 import CategoryManager from './CategoryManager'
 import ProductRow from './ProductRow'
+import SettingsForm from './SettingsForm'
 
 interface Props {
   products: Product[]
   categories: Category[]
+  settings: Settings
 }
 
-export default function AdminPanel({ products, categories }: Props) {
+export default function AdminPanel({ products, categories, settings }: Props) {
   const router = useRouter()
 
   async function logout() {
@@ -45,6 +47,10 @@ export default function AdminPanel({ products, categories }: Props) {
       </div>
 
       <CategoryManager categories={categories} counts={counts} />
+
+      <div className="mt-16">
+        <SettingsForm settings={settings} />
+      </div>
 
       <div className="mt-16">
         <AddProductForm categories={categories} />

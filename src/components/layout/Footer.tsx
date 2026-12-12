@@ -1,6 +1,10 @@
 import Link from 'next/link'
+import { formatPhone } from '@/lib/contact'
+import { getSettings } from '@/lib/settings'
 
-export default function Footer() {
+export default async function Footer() {
+  const settings = await getSettings()
+  const phone = settings.phone || settings.whatsapp
   const year = new Date().getFullYear()
 
   return (
@@ -40,22 +44,29 @@ export default function Footer() {
         <div>
           <p className="text-xs font-medium text-white/70 mb-4 tracking-widest">Contact</p>
           <ul className="space-y-2 text-sm">
+            {settings.email && (
+              <li>
+                <a href={`mailto:${settings.email}`} className="hover:text-white transition-colors">
+                  {settings.email}
+                </a>
+              </li>
+            )}
             <li>
-              <a
-                href="mailto:contact@atelierbois.ma"
-                className="hover:text-white transition-colors"
-              >
-                contact@atelierbois.ma
+              <a href={`tel:${phone}`} className="hover:text-white transition-colors">
+                {formatPhone(phone)}
               </a>
             </li>
-            <li>
-              <a href="tel:+2290100000000" className="hover:text-white transition-colors">
-                +229 01 00 00 00 00
-              </a>
-            </li>
-            <li className="text-white/70 text-xs mt-4">
-              Atelier — Bénin
-            </li>
+            {settings.phone && settings.phone !== settings.whatsapp && (
+              <li>
+                <a
+                  href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}
+                  className="hover:text-white transition-colors"
+                >
+                  WhatsApp : {formatPhone(settings.whatsapp)}
+                </a>
+              </li>
+            )}
+            {settings.location && <li className="text-white/70 text-xs mt-4">Atelier — {settings.location}</li>}
           </ul>
         </div>
       </div>

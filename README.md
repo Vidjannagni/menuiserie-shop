@@ -25,7 +25,11 @@ Sur le site, les boutons de filtre du catalogue n'existent que pour les catégor
 
 Au premier lancement, le catalogue contient 6 catégories et 8 meubles de démonstration : supprimez-les depuis /admin quand vos vrais meubles sont en ligne.
 
-Les meubles sont enregistrés dans `data/products.json`, les catégories dans `data/categories.json` et les photos dans `data/uploads/` (dossier ignoré par git : sauvegardez-le). Ce stockage sur disque fonctionne sur votre ordinateur ou sur un serveur classique ; il ne convient pas à un hébergement sans disque persistant comme Vercel. Pour cela, remplacez `src/lib/catalog.ts` par une base de données (le schéma Prisma est prêt).
+Les meubles sont enregistrés dans `data/products.json`, les catégories dans `data/categories.json`, les coordonnées de l'atelier dans `data/settings.json` et les photos dans `data/uploads/` (dossier ignoré par git : sauvegardez-le). Ce stockage sur disque fonctionne sur votre ordinateur ou sur un serveur classique ; il ne convient pas à un hébergement sans disque persistant comme Vercel. Pour cela, remplacez `src/lib/catalog.ts` par une base de données (le schéma Prisma est prêt).
+
+### Coordonnées et commande par WhatsApp
+
+Dans l'administration, la section « Coordonnées de l'atelier » règle le numéro WhatsApp, le téléphone, l'e-mail et le lieu affichés dans le pied de page. Le panier propose « Commander sur WhatsApp » : il ouvre une conversation avec le numéro WhatsApp, avec le détail du panier (meubles, quantités, prix en FCFA, liens) déjà écrit. Le numéro par défaut est défini dans `src/lib/settings.ts`.
 
 ## Structure
 

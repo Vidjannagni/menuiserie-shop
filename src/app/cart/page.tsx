@@ -3,18 +3,27 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Minus, Plus, Trash2 } from 'lucide-react'
-import Button from '@/components/ui/Button'
+import { MessageCircle, Minus, Plus, Trash2 } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/format'
+import { buildOrderMessage, whatsappUrl } from '@/lib/contact'
 
 export default function CartPage() {
   const { items, total, updateQuantity, removeItem } = useCartStore()
   const [mounted, setMounted] = useState(false)
-  const [notice, setNotice] = useState(false)
+  const [whatsapp, setWhatsapp] = useState('')
 
   // Évite l'écart serveur/client : le panier vit dans le navigateur
   useEffect(() => setMounted(true), [])
+
+  // Numéro WhatsApp de l'atelier (modifiable dans l'administration)
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((r) => r.json())
+      .then((s: { whatsapp?: string }) => setWhatsapp(s.whatsapp ?? ''))
+      .catch(() => undefined)
+  }, [])
+
   if (!mounted) return <div className="max-w-content mx-auto px-gutter py-14 min-h-[50vh]" />
 
   if (items.length === 0) {
@@ -119,15 +128,34 @@ export default function CartPage() {
           <p className="mt-2 font-sans text-xs text-slate/80">
             Livraison calculée à la confirmation de la commande.
           </p>
-          <Button className="w-full mt-6" size="lg" onClick={() => setNotice(true)}>
-            Passer commande
-          </Button>
-          {notice && (
-            <p className="mt-4 font-sans text-xs text-slate" role="status">
-              Le paiement en ligne n&apos;est pas encore disponible. Contactez l&apos;atelier pour
-              finaliser votre commande.
-            </p>
+          {whatsapp ? (
+            <a
+              href={whatsappUrl(
+                whatsapp,
+                buildOrderMessage(
+                  items.map(({ product, quantity }) => ({
+                    name: product.name,
+                    price: product.price,
+                    quantity,
+                    url: `${window.location.origin}/products/${product.id}`,
+                  })),
+                  total
+                )
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded bg-navy px-8 py-4 font-sans text-base font-medium text-white transition-colors hover:bg-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              Commander sur WhatsApp
+            </a>
+          ) : (
+            <p className="mt-6 font-sans text-xs text-slate">Chargement du contact de l&apos;atelier…</p>
           )}
+          <p className="mt-3 font-sans text-xs text-slate/80">
+            Votre panier s&apos;écrit dans un message que vous envoyez à l&apos;atelier. L&apos;atelier
+            confirme le prix, le délai et la livraison, puis vous indique comment payer.
+          </p>
         </aside>
       </div>
     </div>

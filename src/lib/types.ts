@@ -37,6 +37,14 @@ export interface Product extends ProductDetails {
   categoryName?: string
 }
 
+// Coordonnées de l'atelier, modifiables dans l'administration
+export interface Settings {
+  whatsapp: string // chiffres avec indicatif, ex. +2290190101902 — reçoit les commandes
+  phone: string // numéro affiché ; vide = on affiche le numéro WhatsApp
+  email: string // optionnel
+  location: string // ex. « Cotonou, Bénin »
+}
+
 export interface CartItem {
   product: Product
   quantity: number

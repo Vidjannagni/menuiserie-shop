@@ -16,20 +16,21 @@ export const MEDIA_NAME = /^[a-f0-9]{32}\.(jpg|png|webp)$/
 
 // File d'attente : une seule écriture à la fois pour ne pas corrompre les fichiers
 let queue: Promise<unknown> = Promise.resolve()
-function serialize<T>(fn: () => Promise<T>): Promise<T> {
+export function serialize<T>(fn: () => Promise<T>): Promise<T> {
   const run = queue.then(fn, fn)
   queue = run.catch(() => undefined)
   return run
 }
 
-async function writeJson(file: string, data: unknown): Promise<void> {
+export async function writeJson(file: string, data: unknown): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true })
-  const tmp = `${file}.${process.pid}.tmp`
+  // Nom unique : deux écritures simultanées (premier lancement) ne se marchent pas dessus
+  const tmp = `${file}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`
   await fs.writeFile(tmp, JSON.stringify(data, null, 2))
   await fs.rename(tmp, file)
 }
 
-async function readJson<T>(file: string, seed: T): Promise<T> {
+export async function readJson<T>(file: string, seed: T): Promise<T> {
   try {
     return JSON.parse(await fs.readFile(file, 'utf8')) as T
   } catch (e) {
