@@ -16,7 +16,7 @@ const testimonials = [
     quote:
       'Deux ans après, mon bureau n’a pas bougé d’un millimètre. Il vieillit bien, comme promis.',
     author: 'Nadia E.',
-    detail: 'Bureau Atelier, Marrakech',
+    detail: 'Bureau Atelier, Abomey-Calavi',
   },
 ]
 

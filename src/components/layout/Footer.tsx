@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Logo from './Logo'
 import { formatPhone } from '@/lib/contact'
 import { getSettings } from '@/lib/settings'
 
@@ -12,9 +13,9 @@ export default async function Footer() {
       <div className="max-w-content mx-auto px-gutter py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
         {/* Logo + tagline */}
         <div>
-          <span className="font-display text-xl font-bold text-white block mb-2">
-            Atelier Bois
-          </span>
+          <div className="mb-3">
+            <Logo tone="onDark" />
+          </div>
           <p className="text-sm leading-body text-white/75">
             Meubles de menuiserie artisanale, fabriqués à la main au Bénin depuis 2012.
             Chaque pièce porte la signature de son créateur.
