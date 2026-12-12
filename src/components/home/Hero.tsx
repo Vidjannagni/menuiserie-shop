@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { ShoppingBag } from 'lucide-react'
 import { getFeaturedProducts } from '@/lib/catalog'
 import Logo from '@/components/layout/Logo'
+import { formatPrice } from '@/lib/format'
 
 // Page d'accueil façon affiche : titre, logo, sous-titre, puis un téléphone qui montre l'appli
 export default async function Hero() {
@@ -90,7 +91,7 @@ export default async function Hero() {
                   <div className="min-w-0">
                     <strong>Pièce du moment</strong>
                     <p className="truncate">{featured.name}</p>
-                    <p className="font-bold">{featured.price.toLocaleString('fr-MA')} MAD</p>
+                    <p className="font-bold">{formatPrice(featured.price)}</p>
                   </div>
                 </div>
               ) : (

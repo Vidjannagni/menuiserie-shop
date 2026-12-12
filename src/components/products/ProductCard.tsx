@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Product } from '@/lib/types'
 import Badge from '@/components/ui/Badge'
+import { formatPrice } from '@/lib/format'
 
 interface ProductCardProps {
   product: Product
@@ -43,7 +44,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
         <div className="flex items-center justify-between">
           <span className="font-sans text-sm text-slate">
-            {product.price.toLocaleString('fr-MA')} MAD
+            {formatPrice(product.price)}
           </span>
           {product.craftTime && (
             <span className="font-sans text-2xs text-slate/80">{product.craftTime}</span>

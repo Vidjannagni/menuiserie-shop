@@ -90,7 +90,7 @@ export default function ProductRow({ product, categories }: { product: Product; 
           </div>
           <div>
             <label className="sr-only" htmlFor={`price-${product.id}`}>
-              Prix en MAD
+              Prix en FCFA
             </label>
             <input
               id={`price-${product.id}`}

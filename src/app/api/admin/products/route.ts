@@ -38,7 +38,7 @@ export async function POST(req: Request) {
 
   if (!name || name.length > MAX_NAME_LENGTH) return fail('Indiquez un nom de meuble (120 caractères maximum).')
   if (!Number.isInteger(price) || price < 1 || price > MAX_PRICE) {
-    return fail('Indiquez un prix en MAD, en nombre entier supérieur à 0.')
+    return fail('Indiquez un prix en FCFA, en nombre entier supérieur à 0.')
   }
   if (description.length > MAX_DESCRIPTION_LENGTH) return fail('La description est trop longue.')
   if (files.length === 0) return fail('Ajoutez au moins une photo.')

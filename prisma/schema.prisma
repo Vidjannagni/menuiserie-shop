@@ -40,7 +40,7 @@ model Product {
   name        String
   category    Category?   @relation(fields: [categoryId], references: [id])
   categoryId  String?
-  price       Int // en MAD
+  price       Int // en FCFA (XOF)
   description String
   material    String?
   width       Int? // cm
@@ -60,7 +60,7 @@ model Order {
   user      User        @relation(fields: [userId], references: [id])
   userId    String
   status    OrderStatus @default(PENDING)
-  total     Int // en MAD
+  total     Int // en FCFA (XOF)
   address   String
   items     OrderItem[]
   createdAt DateTime    @default(now())

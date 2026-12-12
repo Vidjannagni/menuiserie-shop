@@ -3,14 +3,14 @@ const testimonials = [
   {
     quote:
       'La table est arrivée exactement comme dessinée, avec une finition que je n’ai jamais vue en magasin.',
-    author: 'Salma B.',
-    detail: 'Table à manger, Casablanca',
+    author: 'Afi A.',
+    detail: 'Table à manger, Cotonou',
   },
   {
     quote:
       'Ils ont adapté la bibliothèque à notre mur en pente. Un travail précis et un vrai dialogue pendant la fabrication.',
-    author: 'Karim A.',
-    detail: 'Bibliothèque sur mesure, Rabat',
+    author: 'Koffi D.',
+    detail: 'Bibliothèque sur mesure, Porto-Novo',
   },
   {
     quote:

@@ -143,7 +143,7 @@ export default function AddProductForm({ categories }: { categories: Category[] 
         </div>
         <div>
           <label htmlFor="new-price" className="font-sans text-sm text-slate">
-            Prix (MAD)
+            Prix (FCFA)
           </label>
           <input
             id="new-price"

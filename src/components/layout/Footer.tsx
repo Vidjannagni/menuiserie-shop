@@ -12,7 +12,7 @@ export default function Footer() {
             Atelier Bois
           </span>
           <p className="text-sm leading-body text-white/75">
-            Meubles de menuiserie artisanale, fabriqués à la main au Maroc depuis 2012.
+            Meubles de menuiserie artisanale, fabriqués à la main au Bénin depuis 2012.
             Chaque pièce porte la signature de son créateur.
           </p>
         </div>
@@ -49,12 +49,12 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="tel:+212600000000" className="hover:text-white transition-colors">
-                +212 6 00 00 00 00
+              <a href="tel:+2290100000000" className="hover:text-white transition-colors">
+                +229 01 00 00 00 00
               </a>
             </li>
             <li className="text-white/70 text-xs mt-4">
-              Atelier — Casablanca, Maroc
+              Atelier — Bénin
             </li>
           </ul>
         </div>

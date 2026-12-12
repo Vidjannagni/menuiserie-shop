@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { Minus, Plus, Trash2 } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { useCartStore } from '@/store/cart'
+import { formatPrice } from '@/lib/format'
 
 export default function CartPage() {
   const { items, total, updateQuantity, removeItem } = useCartStore()
@@ -70,7 +71,7 @@ export default function CartPage() {
                     )}
                   </div>
                   <p className="font-sans text-sm text-navy whitespace-nowrap">
-                    {(product.price * quantity).toLocaleString('fr-MA')} MAD
+                    {formatPrice(product.price * quantity)}
                   </p>
                 </div>
 
@@ -113,7 +114,7 @@ export default function CartPage() {
           </h2>
           <div className="mt-5 flex justify-between font-sans text-sm">
             <span className="text-slate">Sous-total</span>
-            <span className="text-navy font-medium">{total.toLocaleString('fr-MA')} MAD</span>
+            <span className="text-navy font-medium">{formatPrice(total)}</span>
           </div>
           <p className="mt-2 font-sans text-xs text-slate/80">
             Livraison calculée à la confirmation de la commande.

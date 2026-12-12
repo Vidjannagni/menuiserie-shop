@@ -28,7 +28,7 @@ export interface ProductDetails {
 export interface Product extends ProductDetails {
   id: string
   name: string
-  price: number // en MAD
+  price: number // en FCFA (XOF)
   description: string
   images: string[] // chemins publics, ex. /media/abc123.jpg ou /images/xxx.jpg
   featured: boolean

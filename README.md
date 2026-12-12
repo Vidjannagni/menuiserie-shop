@@ -17,7 +17,7 @@ Puis ouvrir http://localhost:3000.
 2. Lancez `npm run dev` et ouvrez http://localhost:3000/admin.
 3. Dans la section **Catégories**, créez les catégories de votre catalogue (Tables basses, Consoles, Lits...). Vous pouvez les renommer ou les supprimer : un meuble dont la catégorie est supprimée reste en ligne, sans catégorie.
 4. Remplissez « Ajouter un meuble » :
-   - obligatoires : 1 à 8 photos (JPG, PNG ou WebP, 8 Mo max), nom, prix en MAD ;
+   - obligatoires : 1 à 8 photos (JPG, PNG ou WebP, 8 Mo max), nom, prix en FCFA ;
    - facultatifs : description, catégorie, matériau, délai de fabrication, dimensions (largeur, profondeur, hauteur en cm, les trois ou aucune) et autres caractéristiques libres (par exemple « Finition : huile naturelle »).
 5. Le meuble apparaît tout de suite sur le site. Chaque champ se modifie ensuite depuis la liste « Meubles en ligne » (bouton « Catégorie et caractéristiques »), et le meuble peut être mis en avant sur l'accueil ou supprimé.
 

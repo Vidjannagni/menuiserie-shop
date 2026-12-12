@@ -5,6 +5,7 @@ import { getProduct, getSimilarProducts } from '@/lib/catalog'
 import AddToCartButton from '@/components/products/AddToCartButton'
 import ProductGallery from '@/components/products/ProductGallery'
 import ProductGrid from '@/components/products/ProductGrid'
+import { formatPrice } from '@/lib/format'
 
 // Le catalogue change depuis /admin : la page est générée à chaque visite
 export const dynamic = 'force-dynamic'
@@ -71,7 +72,7 @@ export default async function ProductPage({ params }: PageProps) {
         <div className="max-w-xl">
           <h1 className="text-2xl sm:text-3xl font-bold">{product.name}</h1>
           <p className="mt-4 font-sans text-xl text-navy">
-            {product.price.toLocaleString('fr-MA')} MAD
+            {formatPrice(product.price)}
           </p>
 
           {product.description && (

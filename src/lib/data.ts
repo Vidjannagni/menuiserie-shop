@@ -7,7 +7,7 @@ export const seedProducts: Product[] = [
     id: 'table-basse-teck-001',
     name: 'Table basse Sahel',
     category: 'table',
-    price: 3800,
+    price: 230000,
     description:
       'Table basse en teck massif travaillé à la main. Les veines naturelles du bois sont préservées et mises en valeur par une finition huile naturelle. Chaque pièce est unique.',
     material: 'Teck massif, huile naturelle',
@@ -21,7 +21,7 @@ export const seedProducts: Product[] = [
     id: 'armoire-acajou-002',
     name: 'Armoire coloniale Baobab',
     category: 'armoire',
-    price: 18500,
+    price: 1110000,
     description:
       "Armoire deux portes en acajou massif d'origine béninoise. Structure robuste, ferrures en laiton forgé, intérieur compartimenté. Un meuble qui traverse les générations.",
     material: 'Acajou massif, laiton forgé',
@@ -35,7 +35,7 @@ export const seedProducts: Product[] = [
     id: 'buffet-enfilade-003',
     name: 'Buffet enfilade Kora',
     category: 'buffet',
-    price: 9200,
+    price: 550000,
     description:
       'Buffet bas quatre portes en noyer et frêne. Design épuré, poignées bois taillées dans la masse. Intérieur ajustable selon vos besoins de rangement.',
     material: 'Noyer et frêne massif',
@@ -49,7 +49,7 @@ export const seedProducts: Product[] = [
     id: 'lit-noyer-004',
     name: 'Lit Iroko',
     category: 'lit',
-    price: 14500,
+    price: 870000,
     description:
       "Lit deux places en noyer africain, tête de lit sculptée à la main. Structure massive et stable, finition cire d'abeille. Livré sans sommier ni matelas.",
     material: 'Noyer africain, cire naturelle',
@@ -63,7 +63,7 @@ export const seedProducts: Product[] = [
     id: 'bureau-atelier-005',
     name: 'Bureau Atelier',
     category: 'bureau',
-    price: 7400,
+    price: 445000,
     description:
       "Bureau à plateau large en chêne massif, pieds carrés en métal peint anthracite. Un meuble de travail pensé pour durer, avec deux tiroirs latéraux et un espace câbles intégré.",
     material: 'Chêne massif, acier peint',
@@ -77,7 +77,7 @@ export const seedProducts: Product[] = [
     id: 'chaise-sculpturale-006',
     name: 'Chaise Tamale',
     category: 'chaise',
-    price: 1800,
+    price: 110000,
     description:
       'Chaise sculpturale en sipo massif, assise légèrement inclinée pour un confort naturel. Finition huile tung. Vendue à l\'unité ou en set de 4.',
     material: 'Sipo massif, huile tung',
@@ -91,7 +91,7 @@ export const seedProducts: Product[] = [
     id: 'table-manger-007',
     name: 'Table à manger Ouidah',
     category: 'table',
-    price: 24000,
+    price: 1440000,
     description:
       "Grande table familiale en acajou massif pour 8 personnes. Plateau d'un seul tenant issu d'une pièce de bois exceptionnelle. Pieds tournés à la main, finition laque mate.",
     material: 'Acajou massif, laque mate',
@@ -105,7 +105,7 @@ export const seedProducts: Product[] = [
     id: 'bibliotheque-008',
     name: 'Bibliothèque Cotonou',
     category: 'buffet',
-    price: 11800,
+    price: 710000,
     description:
       'Bibliothèque sur mesure en frêne massif, cinq étagères réglables, socle surélevé. Peut être réalisée en plusieurs longueurs selon votre espace. Chaque commande est unique.',
     material: 'Frêne massif',

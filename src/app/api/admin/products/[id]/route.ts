@@ -37,7 +37,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if ('price' in body) {
     const price = Number(body.price)
     if (!Number.isInteger(price) || price < 1 || price > MAX_PRICE) {
-      return fail('Indiquez un prix en MAD, en nombre entier supérieur à 0.')
+      return fail('Indiquez un prix en FCFA, en nombre entier supérieur à 0.')
     }
     patch.price = price
   }
